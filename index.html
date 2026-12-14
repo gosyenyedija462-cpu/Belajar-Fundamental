@@ -9,8 +9,9 @@
 *{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
 main{max-width:720px;margin:auto;padding:16px}h1,h2,h3,.big{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.2}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:6px 0 12px;border-bottom:2px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 button{font:700 15px Nunito,system-ui,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 14px;cursor:pointer;white-space:nowrap}
-button.p{background:var(--pri);border-color:var(--pri);color:var(--card);box-shadow:0 4px 0 var(--line)}button.on{border-color:var(--pri);color:var(--pri)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--sun)}
+button.p{background:var(--pri);border-color:var(--pri);color:var(--card);box-shadow:0 4px 0 var(--line)}button.on{border-color:var(--pri);color:var(--pri);background:rgba(75,63,228,.08)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--sun)}
 .c{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.g .c{margin:0}.big{font-size:28px;display:block}
 .m{color:var(--mute);font-size:14px}.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
@@ -18,213 +19,15 @@ input,textarea{width:100%;font:18px Nunito,system-ui,sans-serif;padding:12px;bor
 .ok{border-color:var(--ok)}.no{border-color:var(--no)}.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.03)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .pic{background:#fff;border-radius:12px;padding:8px;overflow-x:auto}.pic img{display:block;width:100%;max-width:640px;margin:auto}.zoom .bahas img{width:860px;max-width:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:2px;font-size:.92em}.fr span:first-child{border-bottom:1.5px solid;padding:0 3px}.soal{font-size:19px}.ops{display:grid;gap:8px}.ops button{text-align:left;white-space:normal}.ex{white-space:pre-line;overflow-wrap:anywhere}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .days{display:flex;gap:6px;align-items:flex-end;height:110px}.days div{flex:1;text-align:center;font-size:12px}.days i{display:block;background:var(--ok)}.days b{display:block;background:var(--no)}
-.cta{font-weight:700;background:#fff;color:#211c52;border-radius:14px;padding:9px 14px;text-decoration:none}.promo{border:0;color:#fff;background:linear-gradient(120deg,#4a1d96,#7b2ff7)}.promo.u{background:linear-gradient(120deg,#0b4f8a,#0a7c6e 60%,#9a4d00)}.code{font:700 34px 'Baloo 2',monospace;background:#fff;color:#211c52;border-radius:12px;padding:0 16px;display:inline-block}
+.cta{font-weight:700;background:#fff;color:#211c52;border-radius:14px;padding:9px 14px;text-decoration:none;display:inline-block}.promo{border:0;color:#fff;background:linear-gradient(120deg,#4a1d96,#7b2ff7)}.promo.u{background:linear-gradient(120deg,#0b4f8a,#0a7c6e 60%,#9a4d00)}.code{font:700 34px 'Baloo 2',monospace;background:#fff;color:#211c52;border-radius:12px;padding:0 16px;display:inline-block}
+.pbar{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.pmini{border-radius:16px;padding:14px;color:#fff;background:linear-gradient(120deg,#4a1d96,#7b2ff7)}.pmini.u{background:linear-gradient(120deg,#0b4f8a,#0a7c6e 60%,#9a4d00)}.pmini b{font-family:'Baloo 2',system-ui,sans-serif;font-size:17px;display:block}.pmini .tag{background:#fff;color:#211c52;font-weight:700;font-size:12px;padding:2px 8px;border-radius:8px;display:inline-block;margin:4px 0}.pmini .cta{font-size:13px;padding:6px 11px;border-radius:10px}.pmini button{font-size:13px;padding:6px 11px;border-radius:10px}
 </style></head><body><nav id="nav"></nav><main id="app"></main>
 <script>
-const Q=[
-  {
-    "id": "FM1-01",
-    "bagian": 6,
-    "nomor_urut_bagian": 1,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Hasil dari [5|6] + [3|4] adalah ....",
-    "opsi": ["[19|12]", "[8|10]", "[15|24]", "[17|12]", "[4|5]"],
-    "kunci_sumber": "A",
-    "pembahasan": "Langkah 1: Cari Kelipatan Persekutuan Terkecil (KPK) dari penyebut 6 dan 4 untuk menyamakan penyebut. KPK dari 6 dan 4 adalah 12.\nLangkah 2: Ubah kedua pecahan agar memiliki penyebut 12:\n[5|6] = [5×2|6×2] = [10|12]\n[3|4] = [3×3|4×3] = [9|12]\nLangkah 3: Jumlahkan kedua pecahan yang telah disamakan penyebutnya:\n[10|12] + [9|12] = [19|12]\nKesimpulan: Jadi, hasil dari penjumlahan tersebut adalah [19|12].",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-02",
-    "bagian": 6,
-    "nomor_urut_bagian": 2,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Hasil dari 8 + (−2 × 6) − (10 ÷ (−5)) = …",
-    "opsi": ["−6", "−2", "2", "4", "6"],
-    "kunci_sumber": "B",
-    "pembahasan": "Langkah 1: Identifikasi operasi perkalian dan pembagian yang harus dikerjakan terlebih dahulu sesuai dengan urutan operasi matematika (Kabataku: Kali, Bagi, Tambah, Kurang).\nOperasi perkalian: (−2 × 6) = −12\nOperasi pembagian: (10 ÷ (−5)) = −2\nLangkah 2: Substitusikan hasil perkalian dan pembagian tersebut ke dalam persamaan awal.\nPersamaan menjadi: 8 + (−12) − (−2)\nLangkah 3: Selesaikan operasi penjumlahan dan pengurangan secara berurutan dari kiri ke kanan.\n8 − 12 + 2\n−4 + 2 = −2\nKesimpulan: Hasil dari 8 + (−2 × 6) − (10 ÷ (−5)) adalah −2.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-03",
-    "bagian": 6,
-    "nomor_urut_bagian": 3,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Urutan bilangan-bilangan berikut dari yang nilainya paling besar adalah ...",
-    "opsi": [
-      "20%; 0,65; [3|4]; 2[1|2]",
-      "2[1|2]; 0,65; [3|4]; 20%",
-      "2[1|2]; [3|4]; 0,65; 20%",
-      "[3|4]; 2[1|2]; 0,65; 20%",
-      "0,65; 2[1|2]; [3|4]; 20%"
-    ],
-    "kunci_sumber": "C",
-    "pembahasan": "Langkah 1: Ubah semua bilangan ke dalam bentuk desimal agar lebih mudah untuk dibandingkan nilainya:\n2[1|2] = [5|2] = 2,5\n[3|4] = 0,75\n0,65 = 0,65\n20% = [20|100] = 0,2\nLangkah 2: Bandingkan nilai desimal yang telah didapatkan dari yang terbesar ke yang terkecil:\n2,5 > 0,75 > 0,65 > 0,2\nLangkah 3: Kembalikan nilai-nilai tersebut ke dalam bentuk asalnya untuk mendapatkan urutan yang diminta:\n2[1|2] > [3|4] > 0,65 > 20%\nKesimpulan: Urutan bilangan dari yang nilainya paling besar adalah 2[1|2]; [3|4]; 0,65; 20%.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-04",
-    "bagian": 6,
-    "nomor_urut_bagian": 4,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Diketahui sebuah operasi bilangan didefinisikan sebagai x ⊙ y = [p|q] + 4r. Jika nilai p = 48, q = 6, dan x ⊙ y = 28, maka nilai r adalah ...",
-    "opsi": ["2", "4", "5", "10", "20"],
-    "kunci_sumber": "C",
-    "pembahasan": "Langkah 1: Substitusikan nilai-nilai yang diketahui ke dalam persamaan operasi bilangan.\nOperasi yang diberikan adalah x ⊙ y = [p|q] + 4r.\nDiketahui x ⊙ y = 28, p = 48, dan q = 6.\nMaka persamaannya menjadi: 28 = [48|6] + 4r\nLangkah 2: Sederhanakan hasil pembagian pada ruas kanan.\n[48|6] = 8\nSehingga persamaan menjadi: 28 = 8 + 4r\nLangkah 3: Pindahkan konstanta 8 ke ruas kiri untuk mencari nilai 4r.\n28 − 8 = 4r\n20 = 4r\nLangkah 4: Tentukan nilai r dengan membagi kedua ruas dengan 4.\nr = [20|4]\nr = 5\nKesimpulan: Jadi, nilai r adalah 5.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-05",
-    "bagian": 6,
-    "nomor_urut_bagian": 5,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Ibu membeli satu loyang kue bolu untuk anggota keluarganya. Kue tersebut dimakan oleh Ali sebanyak [1|10] bagian, oleh Budi sebanyak [1|8] bagian, dan diberikan kepada tetangga sebanyak [3|5] bagian. Sisa bagian kue bolu Ibu sekarang adalah ...",
-    "opsi": [
-      "[33|40] bagian",
-      "[23|40] bagian",
-      "[17|40] bagian",
-      "[7|40] bagian",
-      "[3|40] bagian"
-    ],
-    "kunci_sumber": "D",
-    "pembahasan": "Langkah 1: Tentukan total bagian awal dari kue tersebut. Dalam matematika, satu kesatuan utuh dinyatakan dengan angka 1.\nLangkah 2: Jumlahkan seluruh bagian kue yang telah dibagikan atau dimakan. Bagian-bagian tersebut adalah [1|10], [1|8], dan [3|5]. Untuk menjumlahkannya, kita perlu menyamakan penyebutnya dengan mencari Kelipatan Persekutuan Terkecil (KPK) dari 10, 8, dan 5, yaitu 40.\nTotal yang dibagikan = [1|10] + [1|8] + [3|5]\nTotal yang dibagikan = [4|40] + [5|40] + [24|40] = [33|40] bagian\nLangkah 3: Hitung sisa kue dengan mengurangkan bagian utuh (1) dengan total bagian yang telah dibagikan.\nSisa kue = 1 − [33|40]\nSisa kue = [40|40] − [33|40] = [7|40] bagian\nKesimpulan: Sisa kue yang dimiliki Ibu adalah [7|40] bagian.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-06",
-    "bagian": 6,
-    "nomor_urut_bagian": 6,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Urutan bilangan berikut dari yang terbesar ke terkecil adalah ...",
-    "opsi": [
-      "1,42; [11|8]; 1[2|5]; 135%",
-      "1,42; 1[2|5]; [11|8]; 135%",
-      "1[2|5]; 1,42; [11|8]; 135%",
-      "135%; [11|8]; 1[2|5]; 1,42",
-      "1,42; 135%; [11|8]; 1[2|5]"
-    ],
-    "kunci_sumber": "B",
-    "pembahasan": "Urutan bilangan dapat ditentukan dengan mengubah semua bilangan ke dalam bentuk desimal yang setara agar lebih mudah dibandingkan nilainya.\nLangkah 1: Konversi setiap bilangan ke bentuk desimal\nLakukan perhitungan konversi untuk setiap bilangan hingga mendapatkan tiga angka di belakang koma:\n• Bilangan 1,42 sudah dalam bentuk desimal: 1,420\n• Bilangan 1[2|5]: 1[2|5] = 1 + [2|5] = 1 + 0,4 = 1,400\n• Bilangan [11|8]: [11|8] = 1,375\n• Bilangan 135%: 135% = [135|100] = 1,350\nLangkah 2: Bandingkan nilai desimal dari yang terbesar\nBandingkan angka-angka tersebut untuk menentukan urutan besarnya:\n1,420 > 1,400 > 1,375 > 1,350\nLangkah 3: Susun kembali ke bentuk asal\nBerdasarkan perbandingan tersebut, urutan bilangan dari yang terbesar ke yang terkecil adalah:\n1,42; 1[2|5]; [11|8]; 135%\nJadi, jawaban yang tepat adalah opsi B.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-07",
-    "bagian": 6,
-    "nomor_urut_bagian": 7,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Hasil dari [11|12] − [1|4] + [2|3] = …",
-    "opsi": ["[4|3]", "[5|4]", "[7|6]", "[3|2]", "[13|12]"],
-    "kunci_sumber": "A",
-    "pembahasan": "Langkah 1: Tentukan Kelipatan Persekutuan Terkecil (KPK) dari penyebut 12, 4, dan 3.\nKPK dari 12, 4, dan 3 adalah 12.\nLangkah 2: Ubah semua pecahan agar memiliki penyebut yang sama, yaitu 12.\n[11|12] tetap [11|12]\n[1|4] = [1×3|4×3] = [3|12]\n[2|3] = [2×4|3×4] = [8|12]\nLangkah 3: Operasikan pembilang dari pecahan-pecahan tersebut sesuai dengan tanda operasinya.\n[11|12] − [3|12] + [8|12] = [11 − 3 + 8|12]\nLangkah 4: Hitung hasil pembilangnya.\n[11 − 3 + 8|12] = [16|12]\nLangkah 5: Sederhanakan pecahan [16|12] dengan membagi pembilang dan penyebut menggunakan Faktor Persekutuan Terbesar (FPB) dari keduanya, yaitu 4.\n[16 : 4|12 : 4] = [4|3]\nKesimpulan: Hasil akhir dari operasi hitung tersebut adalah [4|3].",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-08",
-    "bagian": 6,
-    "nomor_urut_bagian": 8,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Hasil dari [3|5] × (−15) + 24 ÷ (−2)³ − (−10) adalah ...",
-    "opsi": ["−22", "2", "−2", "−4", "4"],
-    "kunci_sumber": "C",
-    "pembahasan": "Langkah 1: Hitung operasi perpangkatan terlebih dahulu:\n(−2)³ = (−2) × (−2) × (−2) = −8\nLangkah 2: Lakukan operasi perkalian dan pembagian secara berurutan:\n[3|5] × (−15) = 3 × (−3) = −9\n24 ÷ (−8) = −3\nLangkah 3: Susun kembali seluruh operasi berdasarkan hasil perhitungan sebelumnya:\n−9 + (−3) − (−10)\nLangkah 4: Selesaikan operasi penjumlahan dan pengurangan dari kiri ke kanan:\n−9 − 3 + 10 = −12 + 10 = −2\nKesimpulan: Jadi, hasil akhir dari perhitungan tersebut adalah −2.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-09",
-    "bagian": 6,
-    "nomor_urut_bagian": 9,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Diketahui operasi ⊙ didefinisikan sebagai p ⊙ q = [a|b] + 4c. Jika diketahui p ⊙ q = 24, a = 120, dan b = 10, maka nilai c adalah ....",
-    "opsi": ["1,5", "2,0", "2,5", "3,0", "3,5"],
-    "kunci_sumber": "D",
-    "pembahasan": "Langkah 1: Substitusikan nilai-nilai yang diketahui ke dalam persamaan operasi ⊙.\nDiketahui bahwa p ⊙ q = 24, a = 120, dan b = 10. Persamaannya menjadi:\n24 = [120|10] + 4c\nLangkah 2: Hitung hasil pembagian pada ruas kanan persamaan.\n[120|10] = 12\nSehingga persamaan tersebut menjadi: 24 = 12 + 4c\nLangkah 3: Kurangi kedua ruas dengan 12 untuk mengisolasi variabel c.\n24 − 12 = 4c\n12 = 4c\nLangkah 4: Tentukan nilai c dengan membagi kedua ruas dengan 4.\nc = [12|4]\nc = 3,0\nKesimpulan: Berdasarkan langkah-langkah perhitungan di atas, nilai c adalah 3,0.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-10",
-    "bagian": 6,
-    "nomor_urut_bagian": 10,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Seorang pengusaha menyisihkan pendapatannya untuk beberapa keperluan: [1|6] bagian untuk pengembangan usaha, [2|5] bagian untuk gaji karyawan, dan [1|4] bagian untuk biaya operasional. Sisa pendapatan yang dapat ditabung pengusaha tersebut adalah ... bagian.",
-    "opsi": [
-      "[49|60] bagian",
-      "[11|60] bagian",
-      "[13|60] bagian",
-      "[21|60] bagian",
-      "[31|60] bagian"
-    ],
-    "kunci_sumber": "B",
-    "pembahasan": "Langkah 1: Menentukan total bagian yang telah digunakan oleh pengusaha.\nBagian yang digunakan merupakan jumlah dari bagian pengembangan usaha, gaji karyawan, dan biaya operasional:\nTotal penggunaan = [1|6] + [2|5] + [1|4]\nLangkah 2: Menyamakan penyebut untuk menjumlahkan ketiga pecahan tersebut.\nKita perlu mencari Kelipatan Persekutuan Terkecil (KPK) dari penyebut 6, 5, dan 4, yaitu 60:\n• [1|6] = [1×10|6×10] = [10|60]\n• [2|5] = [2×12|5×12] = [24|60]\n• [1|4] = [1×15|4×15] = [15|60]\nLangkah 3: Menghitung jumlah total penggunaan.\nTotal penggunaan = [10|60] + [24|60] + [15|60] = [49|60]\nLangkah 4: Menghitung sisa bagian pendapatan yang dapat ditabung.\nSisa bagian diperoleh dengan mengurangkan keseluruhan pendapatan (1 bagian utuh) dengan total bagian yang sudah digunakan:\nSisa ditabung = 1 − [49|60]\nSisa ditabung = [60|60] − [49|60] = [11|60]\nKesimpulan: Jadi, sisa pendapatan yang dapat ditabung oleh pengusaha tersebut adalah [11|60] bagian.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-11",
-    "bagian": 6,
-    "nomor_urut_bagian": 11,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Diketahui n adalah bilangan bulat positif terkecil yang lebih besar dari 100 yang memenuhi kondisi berikut:\n• Jika n dibagi oleh 3 bersisa 2.\n• Jika n dibagi oleh 4 bersisa 3.\n• Jika n dibagi oleh 5 bersisa 4.\nBerapakah nilai dari [n+1|15] × FPB(n, 120)?",
-    "opsi": ["8", "10", "12", "14", "16"],
-    "kunci_sumber": "A",
-    "pembahasan": "Langkah 1: Menganalisis pola sisa pembagian dari bilangan n.\nDiketahui bahwa:\n• n = 3a + 2 ⟹ n + 1 = 3a + 3 = 3(a + 1) (habis dibagi 3)\n• n = 4b + 3 ⟹ n + 1 = 4b + 4 = 4(b + 1) (habis dibagi 4)\n• n = 5c + 4 ⟹ n + 1 = 5c + 5 = 5(c + 1) (habis dibagi 5)\nHal ini menunjukkan bahwa n + 1 merupakan kelipatan persekutuan dari 3, 4, dan 5.\nLangkah 2: Menentukan nilai n + 1 menggunakan Kelipatan Persekutuan Terkecil (KPK).\nNilai KPK(3, 4, 5) adalah: KPK(3, 4, 5) = 3 × 4 × 5 = 60\nMaka, nilai n + 1 harus berupa kelipatan dari 60:\nn + 1 = 60k\nn = 60k − 1\nLangkah 3: Menentukan nilai n terkecil yang lebih besar dari 100.\nKita uji nilai k sebagai bilangan bulat positif:\n• Jika k = 1 ⟹ n = 60(1) − 1 = 59 (tidak memenuhi syarat n > 100).\n• Jika k = 2 ⟹ n = 60(2) − 1 = 119 (memenuhi syarat).\nJadi, nilai n yang dimaksud adalah 119.\nLangkah 4: Mencari nilai FPB(n, 120).\nKita tentukan Faktor Persekutuan Terbesar dari 119 dan 120.\nFaktorisasi prima dari 119 adalah 7 × 17, sedangkan faktorisasi prima dari 120 adalah 2³ × 3 × 5. Karena tidak ada faktor prima yang bersekutu, maka:\nFPB(119, 120) = 1\nLangkah 5: Menghitung hasil akhir sesuai pertanyaan.\nSubstitusikan nilai n = 119 ke dalam persamaan:\n[n + 1|15] × FPB(n, 120) = [119 + 1|15] × 1\n= [120|15] × 1\n= 8\nKesimpulan: Jadi, nilai dari operasi tersebut adalah 8.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-12",
-    "bagian": 6,
-    "nomor_urut_bagian": 12,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Hasil dari operasi perkalian (1 − [1|4]) (1 − [1|9]) (1 − [1|16]) … (1 − [1|100]) adalah ....",
-    "opsi": ["[11|20]", "[19|20]", "[9|10]", "[1|10]", "[11|10]"],
-    "kunci_sumber": "A",
-    "pembahasan": "Langkah 1: Gunakan identitas aljabar selisih dua kuadrat a² − b² = (a − b)(a + b) untuk menyederhanakan setiap faktor dalam perkalian tersebut. Bentuk umum dari setiap suku adalah:\n(1 − [1|n²]) = (1 − [1|n]) (1 + [1|n]) = [n − 1|n] · [n + 1|n]\nLangkah 2: Substitusikan nilai n dari 2 sampai 10 ke dalam bentuk tersebut:\n([1|2] · [3|2]) × ([2|3] · [4|3]) × ([3|4] · [5|4]) × ⋯ × ([9|10] · [11|10])\nLangkah 3: Kelompokkan pecahan-pecahan tersebut agar lebih mudah disederhanakan:\n([1|2] × [2|3] × [3|4] × ⋯ × [9|10]) × ([3|2] × [4|3] × [5|4] × ⋯ × [11|10])\nLangkah 4: Lakukan penyederhanaan dengan mencoret angka yang sama pada pembilang dan penyebut di setiap kelompok:\n• Kelompok pertama menyisakan: [1|10]\n• Kelompok kedua menyisakan: [11|2]\nKesimpulan: Kalikan hasil sisa dari kedua kelompok tersebut:\n[1|10] × [11|2] = [11|20]\nJadi, hasil akhirnya adalah [11|20].",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-13",
-    "bagian": 6,
-    "nomor_urut_bagian": 13,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Diberikan lima buah bilangan dalam berbagai bentuk penyajian sebagai berikut:\n√1,69; [9|7]; 1,28; 1[3|11]; 125%\nUrutan bilangan-bilangan tersebut dari nilai yang terbesar adalah ...",
-    "opsi": [
-      "125%; 1[3|11]; 1,28; [9|7]; √1,69",
-      "1,28; [9|7]; √1,69; 1[3|11]; 125%",
-      "[9|7]; √1,69; 1,28; 1[3|11]; 125%",
-      "√1,69; 1,28; [9|7]; 1[3|11]; 125%",
-      "√1,69; [9|7]; 1,28; 1[3|11]; 125%"
-    ],
-    "kunci_sumber": "E",
-    "pembahasan": "Langkah 1: Konversikan setiap bilangan ke dalam bentuk desimal dengan tingkat ketelitian hingga empat angka di belakang koma agar perbandingan menjadi lebih akurat.\n1. Bilangan pertama (bentuk akar): √1,69 = 1,3 = 1,3000\n2. Bilangan kedua (pecahan biasa): [9|7] ≈ 1,2857\n3. Bilangan ketiga (desimal): 1,28 = 1,2800\n4. Bilangan keempat (pecahan campuran): 1[3|11] = [14|11] ≈ 1,2727\n5. Bilangan kelima (persentase): 125% = [125|100] = 1,2500\nLangkah 2: Bandingkan nilai desimal yang telah diperoleh dari yang terbesar ke yang terkecil.\nUrutan nilai desimalnya adalah:\n1,3000 > 1,2857 > 1,2800 > 1,2727 > 1,2500\nKesimpulan: Jika dikembalikan ke bentuk asalnya, urutan bilangan dari yang terbesar adalah sebagai berikut:\n√1,69 > [9|7] > 1,28 > 1[3|11] > 125%\nDengan demikian, urutan yang benar sesuai dengan pilihan E.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-14",
-    "bagian": 6,
-    "nomor_urut_bagian": 14,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Operasi ⊗ pada himpunan bilangan real didefinisikan dengan aturan: a ⊗ b = [a − 2b|n] + √(b·n). Jika diketahui bahwa 16 ⊗ 4 = 6, maka nilai n yang memenuhi persamaan tersebut adalah ...",
-    "opsi": ["4", "8", "12", "16", "20"],
-    "kunci_sumber": "A",
-    "pembahasan": "Langkah 1: Substitusikan nilai a = 16, b = 4, dan hasil operasi a ⊗ b = 6 ke dalam definisi operasi yang diberikan:\n16 ⊗ 4 = [16 − 2(4)|n] + √(4·n) = 6\nLangkah 2: Sederhanakan ekspresi di dalam persamaan tersebut:\n[16 − 8|n] + 2√n = 6\n[8|n] + 2√n = 6\nLangkah 3: Bagi seluruh ruas dengan 2 untuk menyederhanakan persamaan:\n[4|n] + √n = 3\nLangkah 4: Lakukan pemisalan variabel untuk mempermudah penyelesaian. Misalkan t = √n, maka n = t². Persamaan menjadi:\n[4|t²] + t = 3\nKalikan seluruh ruas dengan t² sehingga menjadi persamaan polinomial:\n4 + t³ = 3t²\nt³ − 3t² + 4 = 0\nLangkah 5: Cari akar-akar dari persamaan t³ − 3t² + 4 = 0. Dengan mencoba substitusi angka sederhana, jika t = 2:\n(2)³ − 3(2)² + 4 = 8 − 12 + 4 = 0\nKarena t = 2 memenuhi, kita dapat memfaktorkan persamaan tersebut menjadi (t − 2)²(t + 1) = 0. Karena t = √n harus bernilai positif, maka nilai t yang memenuhi hanya t = 2.\nKesimpulan: Nilai n diperoleh dari n = t² = 2² = 4. Jadi, nilai n yang memenuhi adalah 4.",
-    "catatan": ""
-  },
-  {
-    "id": "FM1-15",
-    "bagian": 6,
-    "nomor_urut_bagian": 15,
-    "topik": "Bilangan Bulat dan Pecahan",
-    "soal": "Sebuah yayasan pendidikan mengalokasikan anggaran tahunan untuk beberapa program utama. Sebanyak [2|5] bagian dari total anggaran dialokasikan untuk pembangunan sarana fisik. Dari sisa anggaran setelah pembangunan tersebut, sebanyak [1|4] bagian digunakan untuk beasiswa prestasi. Selanjutnya, yayasan mengalokasikan 15% dari total anggaran untuk riset dan pengembangan, serta [1|8] bagian dari total anggaran digunakan untuk biaya operasional kantor. Jika sisanya sebesar Rp35.000.000,00 dialokasikan untuk dana darurat, tentukan besarnya anggaran yang digunakan untuk pembangunan sarana fisik!",
-    "opsi": [
-      "Rp60.000.000,00",
-      "Rp70.000.000,00",
-      "Rp80.000.000,00",
-      "Rp90.000.000,00",
-      "Rp100.000.000,00"
-    ],
-    "kunci_sumber": "C",
-    "pembahasan": "Langkah 1: Menentukan alokasi pembangunan sarana fisik dalam pecahan terhadap total anggaran.\nAlokasi sarana fisik adalah [2|5] bagian dari total anggaran.\nLangkah 2: Menentukan sisa anggaran setelah pembangunan sarana fisik dan menghitung alokasi beasiswa prestasi.\nSisa anggaran = 1 − [2|5] = [3|5] bagian.\nAlokasi beasiswa = [1|4] × [3|5] = [3|20] bagian dari total anggaran.\nLangkah 3: Mengonversi alokasi riset dan operasional kantor ke dalam pecahan dengan penyebut yang sama.\nAlokasi riset = 15% = [15|100] = [3|20] bagian.\nAlokasi biaya operasional = [1|8] bagian.\nLangkah 4: Menjumlahkan seluruh alokasi yang sudah ditentukan (sarana fisik, beasiswa, riset, dan operasional).\nKita gunakan penyebut 40:\nTotal alokasi = [2|5] + [3|20] + [3|20] + [1|8]\nTotal alokasi = [16|40] + [6|40] + [6|40] + [5|40] = [33|40] bagian.\nLangkah 5: Menentukan bagian dana darurat dan menghitung total anggaran.\nPorsi dana darurat = 1 − [33|40] = [7|40] bagian.\nKarena dana darurat bernilai Rp35.000.000,00, maka:\n[7|40] × Total Anggaran = 35.000.000\nTotal Anggaran = 35.000.000 × [40|7] = 200.000.000.\nLangkah 6: Menghitung besarnya anggaran untuk pembangunan sarana fisik.\nAnggaran sarana fisik = [2|5] × Rp200.000.000,00 = Rp80.000.000,00.\nKesimpulan: Jadi, besarnya anggaran untuk pembangunan sarana fisik adalah Rp80.000.000,00.",
-    "catatan": ""
-  }
-];
+const Q=[{"id":"FM1-01","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":1,"soal":"Hasil dari [5|6] + [3|4] adalah ....","opsi":["[19|12]","[8|10]","[15|24]","[17|12]","[4|5]"],"kunci_sumber":"A","pembahasan":"Langkah 1: Cari Kelipatan Persekutuan Terkecil (KPK) dari penyebut 6 dan 4 untuk menyamakan penyebut. KPK dari 6 dan 4 adalah 12.\nLangkah 2: Ubah kedua pecahan agar memiliki penyebut 12:\n[5|6] = [5×2|6×2] = [10|12]\n[3|4] = [3×3|4×3] = [9|12]\nLangkah 3: Jumlahkan kedua pecahan yang telah disamakan penyebutnya:\n[10|12] + [9|12] = [19|12]\nKesimpulan: Jadi, hasil dari penjumlahan tersebut adalah [19|12].","catatan":""},{"id":"FM1-02","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":2,"soal":"Hasil dari 8 + (−2 × 6) − (10 ÷ (−5)) = …","opsi":["−6","−2","2","4","6"],"kunci_sumber":"B","pembahasan":"Langkah 1: Identifikasi operasi perkalian dan pembagian yang harus dikerjakan terlebih dahulu sesuai dengan urutan operasi matematika (Kabataku: Kali, Bagi, Tambah, Kurang).\nOperasi perkalian: (−2 × 6) = −12\nOperasi pembagian: (10 ÷ (−5)) = −2\nLangkah 2: Substitusikan hasil perkalian dan pembagian tersebut ke dalam persamaan awal.\nPersamaan menjadi: 8 + (−12) − (−2)\nLangkah 3: Selesaikan operasi penjumlahan dan pengurangan secara berurutan dari kiri ke kanan.\n8 − 12 + 2\n−4 + 2 = −2\nKesimpulan: Hasil dari 8 + (−2 × 6) − (10 ÷ (−5)) adalah −2.","catatan":""},{"id":"FM1-03","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":3,"soal":"Urutan bilangan-bilangan berikut dari yang nilainya paling besar adalah ...","opsi":["20%; 0,65; [3|4]; 2[1|2]","2[1|2]; 0,65; [3|4]; 20%","2[1|2]; [3|4]; 0,65; 20%","[3|4]; 2[1|2]; 0,65; 20%","0,65; 2[1|2]; [3|4]; 20%"],"kunci_sumber":"C","pembahasan":"Langkah 1: Ubah semua bilangan ke dalam bentuk desimal agar lebih mudah untuk dibandingkan nilainya:\n2[1|2] = [5|2] = 2,5\n[3|4] = 0,75\n0,65 = 0,65\n20% = [20|100] = 0,2\nLangkah 2: Bandingkan nilai desimal yang telah didapatkan dari yang terbesar ke yang terkecil:\n2,5 > 0,75 > 0,65 > 0,2\nLangkah 3: Kembalikan nilai-nilai tersebut ke dalam bentuk asalnya untuk mendapatkan urutan yang diminta:\n2[1|2] > [3|4] > 0,65 > 20%\nKesimpulan: Urutan bilangan dari yang nilainya paling besar adalah 2[1|2]; [3|4]; 0,65; 20%.","catatan":""},{"id":"FM1-04","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":4,"soal":"Diketahui sebuah operasi bilangan didefinisikan sebagai x ⊙ y = [p|q] + 4r. Jika nilai p = 48, q = 6, dan x ⊙ y = 28, maka nilai r adalah ...","opsi":["2","4","5","10","20"],"kunci_sumber":"C","pembahasan":"Langkah 1: Substitusikan nilai-nilai yang diketahui ke dalam persamaan operasi bilangan.\nOperasi yang diberikan adalah x ⊙ y = [p|q] + 4r.\nDiketahui x ⊙ y = 28, p = 48, dan q = 6.\nMaka persamaannya menjadi: 28 = [48|6] + 4r\nLangkah 2: Sederhanakan hasil pembagian pada ruas kanan.\n[48|6] = 8\nSehingga persamaan menjadi: 28 = 8 + 4r\nLangkah 3: Pindahkan konstanta 8 ke ruas kiri untuk mencari nilai 4r.\n28 − 8 = 4r\n20 = 4r\nLangkah 4: Tentukan nilai r dengan membagi kedua ruas dengan 4.\nr = [20|4]\nr = 5\nKesimpulan: Jadi, nilai r adalah 5.","catatan":""},{"id":"FM1-05","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":5,"soal":"Ibu membeli satu loyang kue bolu untuk anggota keluarganya. Kue tersebut dimakan oleh Ali sebanyak [1|10] bagian, oleh Budi sebanyak [1|8] bagian, dan diberikan kepada tetangga sebanyak [3|5] bagian. Sisa bagian kue bolu Ibu sekarang adalah ...","opsi":["[33|40] bagian","[23|40] bagian","[17|40] bagian","[7|40] bagian","[3|40] bagian"],"kunci_sumber":"D","pembahasan":"Langkah 1: Tentukan total bagian awal dari kue tersebut. Dalam matematika, satu kesatuan utuh dinyatakan dengan angka 1.\nLangkah 2: Jumlahkan seluruh bagian kue yang telah dibagikan atau dimakan. Bagian-bagian tersebut adalah [1|10], [1|8], dan [3|5]. Untuk menjumlahkannya, kita perlu menyamakan penyebutnya dengan mencari Kelipatan Persekutuan Terkecil (KPK) dari 10, 8, dan 5, yaitu 40.\nTotal yang dibagikan = [1|10] + [1|8] + [3|5]\nTotal yang dibagikan = [4|40] + [5|40] + [24|40] = [33|40] bagian\nLangkah 3: Hitung sisa kue dengan mengurangkan bagian utuh (1) dengan total bagian yang telah dibagikan.\nSisa kue = 1 − [33|40]\nSisa kue = [40|40] − [33|40] = [7|40] bagian\nKesimpulan: Sisa kue yang dimiliki Ibu adalah [7|40] bagian.","catatan":""},{"id":"FM1-06","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":6,"soal":"Urutan bilangan berikut dari yang terbesar ke terkecil adalah ...","opsi":["1,42; [11|8]; 1[2|5]; 135%","1,42; 1[2|5]; [11|8]; 135%","1[2|5]; 1,42; [11|8]; 135%","135%; [11|8]; 1[2|5]; 1,42","1,42; 135%; [11|8]; 1[2|5]"],"kunci_sumber":"B","pembahasan":"Urutan bilangan dapat ditentukan dengan mengubah semua bilangan ke dalam bentuk desimal yang setara agar lebih mudah dibandingkan nilainya.\nLangkah 1: Konversi setiap bilangan ke bentuk desimal\nLakukan perhitungan konversi untuk setiap bilangan hingga mendapatkan tiga angka di belakang koma:\n• Bilangan 1,42 sudah dalam bentuk desimal: 1,420\n• Bilangan 1[2|5]: 1[2|5] = 1 + [2|5] = 1 + 0,4 = 1,400\n• Bilangan [11|8]: [11|8] = 1,375\n• Bilangan 135%: 135% = [135|100] = 1,350\nLangkah 2: Bandingkan nilai desimal dari yang terbesar\nBandingkan angka-angka tersebut untuk menentukan urutan besarnya:\n1,420 > 1,400 > 1,375 > 1,350\nLangkah 3: Susun kembali ke bentuk asal\nBerdasarkan perbandingan tersebut, urutan bilangan dari yang terbesar ke yang terkecil adalah:\n1,42; 1[2|5]; [11|8]; 135%\nJadi, jawaban yang tepat adalah opsi B.","catatan":""},{"id":"FM1-07","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":7,"soal":"Hasil dari [11|12] − [1|4] + [2|3] = …","opsi":["[4|3]","[5|4]","[7|6]","[3|2]","[13|12]"],"kunci_sumber":"A","pembahasan":"Langkah 1: Tentukan Kelipatan Persekutuan Terkecil (KPK) dari penyebut 12, 4, dan 3.\nKPK dari 12, 4, dan 3 adalah 12.\nLangkah 2: Ubah semua pecahan agar memiliki penyebut yang sama, yaitu 12.\n[11|12] tetap [11|12]\n[1|4] = [1×3|4×3] = [3|12]\n[2|3] = [2×4|3×4] = [8|12]\nLangkah 3: Operasikan pembilang dari pecahan-pecahan tersebut sesuai dengan tanda operasinya.\n[11|12] − [3|12] + [8|12] = [11 − 3 + 8|12]\nLangkah 4: Hitung hasil pembilangnya.\n[11 − 3 + 8|12] = [16|12]\nLangkah 5: Sederhanakan pecahan [16|12] dengan membagi pembilang dan penyebut menggunakan Faktor Persekutuan Terbesar (FPB) dari keduanya, yaitu 4.\n[16 : 4|12 : 4] = [4|3]\nKesimpulan: Hasil akhir dari operasi hitung tersebut adalah [4|3].","catatan":""},{"id":"FM1-08","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":8,"soal":"Hasil dari [3|5] × (−15) + 24 ÷ (−2)³ − (−10) adalah ...","opsi":["−22","2","−2","−4","4"],"kunci_sumber":"C","pembahasan":"Langkah 1: Hitung operasi perpangkatan terlebih dahulu:\n(−2)³ = (−2) × (−2) × (−2) = −8\nLangkah 2: Lakukan operasi perkalian dan pembagian secara berurutan:\n[3|5] × (−15) = 3 × (−3) = −9\n24 ÷ (−8) = −3\nLangkah 3: Susun kembali seluruh operasi berdasarkan hasil perhitungan sebelumnya:\n−9 + (−3) − (−10)\nLangkah 4: Selesaikan operasi penjumlahan dan pengurangan dari kiri ke kanan:\n−9 − 3 + 10 = −12 + 10 = −2\nKesimpulan: Jadi, hasil akhir dari perhitungan tersebut adalah −2.","catatan":""},{"id":"FM1-09","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":9,"soal":"Diketahui operasi ⊙ didefinisikan sebagai p ⊙ q = [a|b] + 4c. Jika diketahui p ⊙ q = 24, a = 120, dan b = 10, maka nilai c adalah ....","opsi":["1,5","2,0","2,5","3,0","3,5"],"kunci_sumber":"D","pembahasan":"Langkah 1: Substitusikan nilai-nilai yang diketahui ke dalam persamaan operasi ⊙.\nDiketahui bahwa p ⊙ q = 24, a = 120, dan b = 10. Persamaannya menjadi:\n24 = [120|10] + 4c\nLangkah 2: Hitung hasil pembagian pada ruas kanan persamaan.\n[120|10] = 12\nSehingga persamaan tersebut menjadi: 24 = 12 + 4c\nLangkah 3: Kurangi kedua ruas dengan 12 untuk mengisolasi variabel c.\n24 − 12 = 4c\n12 = 4c\nLangkah 4: Tentukan nilai c dengan membagi kedua ruas dengan 4.\nc = [12|4]\nc = 3,0\nKesimpulan: Berdasarkan langkah-langkah perhitungan di atas, nilai c adalah 3,0.","catatan":""},{"id":"FM1-10","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":10,"soal":"Seorang pengusaha menyisihkan pendapatannya untuk beberapa keperluan: [1|6] bagian untuk pengembangan usaha, [2|5] bagian untuk gaji karyawan, dan [1|4] bagian untuk biaya operasional. Sisa pendapatan yang dapat ditabung pengusaha tersebut adalah ... bagian.","opsi":["[49|60] bagian","[11|60] bagian","[13|60] bagian","[21|60] bagian","[31|60] bagian"],"kunci_sumber":"B","pembahasan":"Langkah 1: Menentukan total bagian yang telah digunakan oleh pengusaha.\nBagian yang digunakan merupakan jumlah dari bagian pengembangan usaha, gaji karyawan, dan biaya operasional:\nTotal penggunaan = [1|6] + [2|5] + [1|4]\nLangkah 2: Menyamakan penyebut untuk menjumlahkan ketiga pecahan tersebut.\nKita perlu mencari Kelipatan Persekutuan Terkecil (KPK) dari penyebut 6, 5, dan 4, yaitu 60:\n• [1|6] = [1×10|6×10] = [10|60]\n• [2|5] = [2×12|5×12] = [24|60]\n• [1|4] = [1×15|4×15] = [15|60]\nLangkah 3: Menghitung jumlah total penggunaan.\nTotal penggunaan = [10|60] + [24|60] + [15|60] = [49|60]\nLangkah 4: Menghitung sisa bagian pendapatan yang dapat ditabung.\nSisa bagian diperoleh dengan mengurangkan keseluruhan pendapatan (1 bagian utuh) dengan total bagian yang sudah digunakan:\nSisa ditabung = 1 − [49|60]\nSisa ditabung = [60|60] − [49|60] = [11|60]\nKesimpulan: Jadi, sisa pendapatan yang dapat ditabung oleh pengusaha tersebut adalah [11|60] bagian.","catatan":""},{"id":"FM1-11","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":11,"soal":"Diketahui n adalah bilangan bulat positif terkecil yang lebih besar dari 100 yang memenuhi kondisi berikut:\n• Jika n dibagi oleh 3 bersisa 2.\n• Jika n dibagi oleh 4 bersisa 3.\n• Jika n dibagi oleh 5 bersisa 4.\nBerapakah nilai dari [n+1|15] × FPB(n, 120)?","opsi":["8","10","12","14","16"],"kunci_sumber":"A","pembahasan":"Langkah 1: Menganalisis pola sisa pembagian dari bilangan n.\nDiketahui bahwa:\n• n = 3a + 2 ⟹ n + 1 = 3a + 3 = 3(a + 1) (habis dibagi 3)\n• n = 4b + 3 ⟹ n + 1 = 4b + 4 = 4(b + 1) (habis dibagi 4)\n• n = 5c + 4 ⟹ n + 1 = 5c + 5 = 5(c + 1) (habis dibagi 5)\nHal ini menunjukkan bahwa n + 1 merupakan kelipatan persekutuan dari 3, 4, dan 5.\nLangkah 2: Menentukan nilai n + 1 menggunakan Kelipatan Persekutuan Terkecil (KPK).\nNilai KPK(3, 4, 5) adalah: KPK(3, 4, 5) = 3 × 4 × 5 = 60\nMaka, nilai n + 1 harus berupa kelipatan dari 60:\nn + 1 = 60k\nn = 60k − 1\nLangkah 3: Menentukan nilai n terkecil yang lebih besar dari 100.\nKita uji nilai k sebagai bilangan bulat positif:\n• Jika k = 1 ⟹ n = 60(1) − 1 = 59 (tidak memenuhi syarat n > 100).\n• Jika k = 2 ⟹ n = 60(2) − 1 = 119 (memenuhi syarat).\nJadi, nilai n yang dimaksud adalah 119.\nLangkah 4: Mencari nilai FPB(n, 120).\nKita tentukan Faktor Persekutuan Terbesar dari 119 dan 120.\nFaktorisasi prima dari 119 adalah 7 × 17, sedangkan faktorisasi prima dari 120 adalah 2³ × 3 × 5. Karena tidak ada faktor prima yang bersekutu, maka:\nFPB(119, 120) = 1\nLangkah 5: Menghitung hasil akhir sesuai pertanyaan.\nSubstitusikan nilai n = 119 ke dalam persamaan:\n[n + 1|15] × FPB(n, 120) = [119 + 1|15] × 1\n= [120|15] × 1\n= 8\nKesimpulan: Jadi, nilai dari operasi tersebut adalah 8.","catatan":""},{"id":"FM1-12","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":12,"soal":"Hasil dari operasi perkalian (1 − [1|4]) (1 − [1|9]) (1 − [1|16]) … (1 − [1|100]) adalah ....","opsi":["[11|20]","[19|20]","[9|10]","[1|10]","[11|10]"],"kunci_sumber":"A","pembahasan":"Langkah 1: Gunakan identitas aljabar selisih dua kuadrat a² − b² = (a − b)(a + b) untuk menyederhanakan setiap faktor dalam perkalian tersebut. Bentuk umum dari setiap suku adalah:\n(1 − [1|n²]) = (1 − [1|n]) (1 + [1|n]) = [n − 1|n] · [n + 1|n]\nLangkah 2: Substitusikan nilai n dari 2 sampai 10 ke dalam bentuk tersebut:\n([1|2] · [3|2]) × ([2|3] · [4|3]) × ([3|4] · [5|4]) × ⋯ × ([9|10] · [11|10])\nLangkah 3: Kelompokkan pecahan-pecahan tersebut agar lebih mudah disederhanakan:\n([1|2] × [2|3] × [3|4] × ⋯ × [9|10]) × ([3|2] × [4|3] × [5|4] × ⋯ × [11|10])\nLangkah 4: Lakukan penyederhanaan dengan mencoret angka yang sama pada pembilang dan penyebut di setiap kelompok:\n• Kelompok pertama menyisakan: [1|10]\n• Kelompok kedua menyisakan: [11|2]\nKesimpulan: Kalikan hasil sisa dari kedua kelompok tersebut:\n[1|10] × [11|2] = [11|20]\nJadi, hasil akhirnya adalah [11|20].","catatan":""},{"id":"FM1-13","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":13,"soal":"Diberikan lima buah bilangan dalam berbagai bentuk penyajian sebagai berikut:\n√1,69; [9|7]; 1,28; 1[3|11]; 125%\nUrutan bilangan-bilangan tersebut dari nilai yang terbesar adalah ...","opsi":["125%; 1[3|11]; 1,28; [9|7]; √1,69","1,28; [9|7]; √1,69; 1[3|11]; 125%","[9|7]; √1,69; 1,28; 1[3|11]; 125%","√1,69; 1,28; [9|7]; 1[3|11]; 125%","√1,69; [9|7]; 1,28; 1[3|11]; 125%"],"kunci_sumber":"E","pembahasan":"Langkah 1: Konversikan setiap bilangan ke dalam bentuk desimal dengan tingkat ketelitian hingga empat angka di belakang koma agar perbandingan menjadi lebih akurat.\n1. Bilangan pertama (bentuk akar): √1,69 = 1,3 = 1,3000\n2. Bilangan kedua (pecahan biasa): [9|7] ≈ 1,2857\n3. Bilangan ketiga (desimal): 1,28 = 1,2800\n4. Bilangan keempat (pecahan campuran): 1[3|11] = [14|11] ≈ 1,2727\n5. Bilangan kelima (persentase): 125% = [125|100] = 1,2500\nLangkah 2: Bandingkan nilai desimal yang telah diperoleh dari yang terbesar ke yang terkecil.\nUrutan nilai desimalnya adalah:\n1,3000 > 1,2857 > 1,2800 > 1,2727 > 1,2500\nKesimpulan: Jika dikembalikan ke bentuk asalnya, urutan bilangan dari yang terbesar adalah sebagai berikut:\n√1,69 > [9|7] > 1,28 > 1[3|11] > 125%\nDengan demikian, urutan yang benar sesuai dengan pilihan E.","catatan":""},{"id":"FM1-14","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":14,"soal":"Operasi ⊗ pada himpunan bilangan real didefinisikan dengan aturan: a ⊗ b = [a − 2b|n] + √(b·n). Jika diketahui bahwa 16 ⊗ 4 = 6, maka nilai n yang memenuhi persamaan tersebut adalah ...","opsi":["4","8","12","16","20"],"kunci_sumber":"A","pembahasan":"Langkah 1: Substitusikan nilai a = 16, b = 4, dan hasil operasi a ⊗ b = 6 ke dalam definisi operasi yang diberikan:\n16 ⊗ 4 = [16 − 2(4)|n] + √(4·n) = 6\nLangkah 2: Sederhanakan ekspresi di dalam persamaan tersebut:\n[16 − 8|n] + 2√n = 6\n[8|n] + 2√n = 6\nLangkah 3: Bagi seluruh ruas dengan 2 untuk menyederhanakan persamaan:\n[4|n] + √n = 3\nLangkah 4: Lakukan pemisalan variabel untuk mempermudah penyelesaian. Misalkan t = √n, maka n = t². Persamaan menjadi:\n[4|t²] + t = 3\nKalikan seluruh ruas dengan t² sehingga menjadi persamaan polinomial:\n4 + t³ = 3t²\nt³ − 3t² + 4 = 0\nLangkah 5: Cari akar-akar dari persamaan t³ − 3t² + 4 = 0. Dengan mencoba substitusi angka sederhana, jika t = 2:\n(2)³ − 3(2)² + 4 = 8 − 12 + 4 = 0\nKarena t = 2 memenuhi, kita dapat memfaktorkan persamaan tersebut menjadi (t − 2)²(t + 1) = 0. Karena t = √n harus bernilai positif, maka nilai t yang memenuhi hanya t = 2.\nKesimpulan: Nilai n diperoleh dari n = t² = 2² = 4. Jadi, nilai n yang memenuhi adalah 4.","catatan":""},{"id":"FM1-15","kategori":"Bilangan","topik":"Bilangan Bulat dan Pecahan","bagian":6,"nomor_urut_bagian":15,"soal":"Sebuah yayasan pendidikan mengalokasikan anggaran tahunan untuk beberapa program utama. Sebanyak [2|5] bagian dari total anggaran dialokasikan untuk pembangunan sarana fisik. Dari sisa anggaran setelah pembangunan tersebut, sebanyak [1|4] bagian digunakan untuk beasiswa prestasi. Selanjutnya, yayasan mengalokasikan 15% dari total anggaran untuk riset dan pengembangan, serta [1|8] bagian dari total anggaran digunakan untuk biaya operasional kantor. Jika sisanya sebesar Rp35.000.000,00 dialokasikan untuk dana darurat, tentukan besarnya anggaran yang digunakan untuk pembangunan sarana fisik!","opsi":["Rp60.000.000,00","Rp70.000.000,00","Rp80.000.000,00","Rp90.000.000,00","Rp100.000.000,00"],"kunci_sumber":"C","pembahasan":"Langkah 1: Menentukan alokasi pembangunan sarana fisik dalam pecahan terhadap total anggaran.\nAlokasi sarana fisik adalah [2|5] bagian dari total anggaran.\nLangkah 2: Menentukan sisa anggaran setelah pembangunan sarana fisik dan menghitung alokasi beasiswa prestasi.\nSisa anggaran = 1 − [2|5] = [3|5] bagian.\nAlokasi beasiswa = [1|4] × [3|5] = [3|20] bagian dari total anggaran.\nLangkah 3: Mengonversi alokasi riset dan operasional kantor ke dalam pecahan dengan penyebut yang sama.\nAlokasi riset = 15% = [15|100] = [3|20] bagian.\nAlokasi biaya operasional = [1|8] bagian.\nLangkah 4: Menjumlahkan seluruh alokasi yang sudah ditentukan (sarana fisik, beasiswa, riset, dan operasional).\nKita gunakan penyebut 40:\nTotal alokasi = [2|5] + [3|20] + [3|20] + [1|8]\nTotal alokasi = [16|40] + [6|40] + [6|40] + [5|40] = [33|40] bagian.\nLangkah 5: Menentukan bagian dana darurat dan menghitung total anggaran.\nPorsi dana darurat = 1 − [33|40] = [7|40] bagian.\nKarena dana darurat bernilai Rp35.000.000,00, maka:\n[7|40] × Total Anggaran = 35.000.000\nTotal Anggaran = 35.000.000 × [40|7] = 200.000.000.\nLangkah 6: Menghitung besarnya anggaran untuk pembangunan sarana fisik.\nAnggaran sarana fisik = [2|5] × Rp200.000.000,00 = Rp80.000.000,00.\nKesimpulan: Jadi, besarnya anggaran untuk pembangunan sarana fisik adalah Rp80.000.000,00.","catatan":""},{"id":"FM1-16","kategori":"Bilangan","topik":"Operasi Bilangan Pecahan","bagian":6,"nomor_urut_bagian":1,"soal":"Hasil dari 3[1|2] − 1[3|4] + 2 − [5|8] adalah ....","opsi":["3[1|8]","3[3|8]","3[5|8]","4[1|8]","4[3|8]"],"kunci_sumber":"A","pembahasan":"Langkah 1: Ubah ke pecahan biasa dan samakan penyebut dengan KPK(2, 4, 8) = 8.\n[7|2] − [7|4] + [2|1] − [5|8] = [28|8] − [14|8] + [16|8] − [5|8]\nLangkah 2: Hitung pembilangnya secara berurutan.\n[28 − 14 + 16 − 5|8] = [25|8]\nLangkah 3: Ubah ke pecahan campuran.\n[25|8] = 3[1|8]\nKesimpulan: Hasil akhirnya adalah 3[1|8].","catatan":""},{"id":"FM1-17","kategori":"Bilangan","topik":"Operasi Bilangan Pecahan","bagian":6,"nomor_urut_bagian":2,"soal":"Nilai dari (2[1|4] + [3|4]) × [2|3] ÷ 4 adalah ....","opsi":["[1|8]","[1|4]","[1|2]","[3|4]","1"],"kunci_sumber":"C","pembahasan":"Langkah 1: Kerjakan operasi di dalam tanda kurung terlebih dahulu.\n2[1|4] + [3|4] = [9|4] + [3|4] = [12|4] = 3\nLangkah 2: Lanjutkan operasi perkalian dan pembagian dari kiri ke kanan.\n3 × [2|3] ÷ 4 = 2 ÷ 4 = [2|4]\nLangkah 3: Sederhanakan pecahan hasil akhir.\n[2|4] = [1|2]\nKesimpulan: Nilai dari operasi tersebut adalah [1|2].","catatan":""},{"id":"FM1-18","kategori":"Bilangan","topik":"Operasi Bilangan Pecahan","bagian":6,"nomor_urut_bagian":3,"soal":"Hasil pengerjaan dari 8 − 3[1|3] ÷ [5|6] × [3|4] adalah ....","opsi":["3","4","4[1|2]","5","5[1|2]"],"kunci_sumber":"D","pembahasan":"Langkah 1: Ubah pecahan campuran menjadi pecahan biasa.\n3[1|3] = [10|3]\nLangkah 2: Kerjakan operasi pembagian dan perkalian terlebih dahulu dari kiri ke kanan.\n[10|3] ÷ [5|6] × [3|4] = [10|3] × [6|5] × [3|4] = 4 × [3|4] = 3\nLangkah 3: Lakukan operasi pengurangan terakhir.\n8 − 3 = 5\nKesimpulan: Hasil pengerjaannya adalah 5.","catatan":""},{"id":"FM1-19","kategori":"Bilangan","topik":"Operasi Bilangan Pecahan","bagian":6,"nomor_urut_bagian":4,"soal":"Hasil dari 2[2|5] × (4 − 1[1|2]) + [2|5] adalah ....","opsi":["5[2|5]","6","6[2|5]","6[4|5]","7"],"kunci_sumber":"C","pembahasan":"Langkah 1: Selesaikan operasi di dalam kurung terlebih dahulu.\n4 − 1[1|2] = [8|2] − [3|2] = [5|2]\nLangkah 2: Kerjakan operasi perkalian.\n2[2|5] × [5|2] = [12|5] × [5|2] = [60|10] = 6\nLangkah 3: Tambahkan dengan suku terakhir.\n6 + [2|5] = 6[2|5]\nKesimpulan: Hasil akhirnya adalah 6[2|5].","catatan":""},{"id":"FM1-20","kategori":"Bilangan","topik":"Operasi Bilangan Pecahan","bagian":6,"nomor_urut_bagian":5,"soal":"Sebuah galon berisi 12[1|2] liter madu. Ayah mengambil 2 liter untuk persediaan di rumah, lalu sisanya dikemas ke dalam botol-botol kecil berkapasitas [3|4] liter hingga habis terbagi rata. Banyak botol kecil yang dibutuhkan adalah ....","opsi":["12 botol","13 botol","14 botol","15 botol","16 botol"],"kunci_sumber":"C","pembahasan":"Langkah 1: Hitung sisa madu setelah diambil untuk persediaan rumah.\n12[1|2] − 2 = [25|2] − [4|2] = [21|2] liter\nLangkah 2: Bagi volume sisa madu dengan kapasitas tiap botol kecil.\n[21|2] ÷ [3|4] = [21|2] × [4|3] = 7 × 2 = 14\nKesimpulan: Banyak botol kecil yang dibutuhkan adalah 14 botol.","catatan":""}];
 /*LOGIC*/
+const CATS=['Bilangan','Aljabar','Geometri','Statistika'];
+const catOf=q=>q.kategori||(/aljabar|persamaan|pertidaksamaan|fungsi|spldv|barisan|deret/i.test(q.topik)?'Aljabar':/geometri|bangun|sudut|segitiga|lingkaran|luas|volume/i.test(q.topik)?'Geometri':/statistika|peluang|data|rata|median|modus/i.test(q.topik)?'Statistika':'Bilangan');
+Q.forEach(q=>q.kategori=catOf(q));
 const by=Object.fromEntries(Q.map(q=>[q.id,q]));
 const nums=s=>(s.match(/\d+/g)||[]).map(Number);
 const head=q=>nums(q.soal.split(/\.|\?| adalah/)[0]);
@@ -287,10 +90,12 @@ const topics=[...new Set(Q.map(q=>q.topik))],LV=['Lemah','Mulai paham','Cukup','
 const st=id=>S.h[id],wrongs=()=>Q.filter(q=>st(q.id)?.w).sort((a,b)=>st(b.id).w-st(a.id).w);
 const due=()=>Q.filter(q=>st(q.id)&&st(q.id).next<=Date.now()).sort((a,b)=>st(b.id).w-st(a.id).w);
 function streak(){const d=new Set(S.log.map(l=>day(l.t)));let t=Date.now(),n=0;if(!d.has(day(t)))t-=DAY;while(d.has(day(t))){n++;t-=DAY}return n}
-let page=S.sess?'sess':'home';
+let page=S.sess?'sess':'home',activeCat='Bilangan';
 const go=p=>{page=p;render();scrollTo(0,0)};
+const setCat=c=>{activeCat=c;render()};
 function start(list){if(!list.length)return;S.sess={ids:list.map(q=>q.id),i:0,res:null,draft:'',ok:0,no:0,xp:0};save();go('sess')}
 function pick(t,n){const l=Q.filter(q=>t=='all'||q.topik==t);const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;start([...l].sort((a,b)=>rank(a)-rank(b)).slice(0,n||l.length))}
+function pickCat(c,n){const l=Q.filter(q=>c=='all'||q.kategori==c);const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;start([...l].sort((a,b)=>rank(a)-rank(b)).slice(0,n||l.length))}
 function record(ok){const s=S.sess,q=by[s.ids[s.i]],h=S.h[q.id]||={n:0,c:0,w:0,box:0,a:[]};
  h.n++;ok?h.c++:h.w++;h.box=ok?Math.min(h.box+1,5):Math.max(0,h.box-2);h.last=Date.now();h.next=h.last+GAP[ok?h.box:0]*DAY;
  h.a.push({t:h.last,ans:s.res.ans,ok,box:h.box});S.log.push({t:h.last,id:q.id,ok});
@@ -300,34 +105,46 @@ function check(){const s=S.sess,q=by[s.ids[s.i]],a=s.draft.trim();if(!a||s.res)r
 function next(){const s=S.sess;s.i++;s.res=null;s.draft='';if(s.i>=s.ids.length)S.done++;save();render();scrollTo(0,0)}
 const fx=s=>esc(s).replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
 const keyHtml=q=>`<p><b>Kunci jawaban:</b> ${q.bagian==6?q.kunci_sumber+'. '+fx(q.opsi['ABCDE'.indexOf(q.kunci_sumber)]):esc(q.kunci_sumber)}</p>${q.catatan?`<p class="c no"><b>Koreksi:</b> ${esc(q.catatan)}</p>`:''}`;
-const exHtml=q=>q.bagian==6?`<h3>Pembahasan</h3>${q.nomor_urut_bagian>15?'<p class="m">Soal variasi dan pembahasan buatan AI.</p>':''}<div class="ex">${fx(q.pembahasan)}</div>`:`<h3>Pembahasan</h3><p class="m">Draf dibuat AI.</p><div class="ex">${esc(explain(q))}</div>`;
+const exHtml=q=>q.bagian==6?`<h3>Pembahasan</h3><div class="ex">${fx(q.pembahasan)}</div>`:`<h3>Pembahasan</h3><div class="ex">${esc(explain(q))}</div>`;
 const hint=q=>q.bagian==1?'Tulis perhitungannya, pisahkan dengan titik koma. Contoh bentuk: 2+3; 1×5':kind(q)=='essay'?'Jelaskan dengan kata-katamu sendiri.':q.bagian==2&&q.nomor_urut_bagian>6?'Ketik hanya kelipatan yang sama, atau “tidak ada”.':q.bagian>=4?'Ketik satu angka.':'Ketik semua angka, pisahkan dengan koma.';
 const stat=(v,l)=>`<div class="c"><span class="big">${v}</span>${l}</div>`;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const btn=(label,act,cls='')=>`<button class="${cls}" onclick="${act}">${label}</button>`;
+const promoStrip=()=>`<div class="pbar"><p class="m" style="margin:0 0 8px"><b>Partner Belajar & Persiapan Ujian</b></p><div class="pgrid"><div class="pmini"><b>Langganan Zenius</b><span class="tag">Kode: GOZEN</span><p class="m" style="color:#eee;margin:4px 0 8px">Akses video konsep & latihan soal.</p><div class="row" style="margin:0">${btn('Salin kode',"copy('GOZEN',this)")}<a class="cta" href="https://www.zenius.net/payment/package?plan=668e1d2f-dbff-430c-8b94-62cd6f057807" target="_blank" rel="noopener noreferrer">Buka Zenius</a></div></div><div class="pmini u"><b>Persiapan UTBK Gradient</b><span class="tag">Kode: GOZEN10</span><p class="m" style="color:#eee;margin:4px 0 8px">Tryout & materi UTBK-SNBT terarah.</p><div class="row" style="margin:0">${btn('Salin kode',"copy('GOZEN10',this)")}<a class="cta" href="https://gradient.academy/langganan?promoCode=GOZEN10" target="_blank" rel="noopener noreferrer">Buka Gradient</a></div></div></div></div>`;
 const V={
 home(){const n=S.log.length,c=S.log.filter(l=>l.ok).length,d=due().length,up=Object.values(S.h).map(h=>h.next).filter(t=>t>Date.now()).sort()[0];
  const days=range(7).map(i=>{const k=day(Date.now()-(7-i)*DAY),l=S.log.filter(x=>day(x.t)==k);return{k,n:l.length,c:l.filter(x=>x.ok).length}}),mx=Math.max(1,...days.map(d=>d.n));
  return`<h1>${n?'Lanjutkan latihanmu':'Latihan bilangan, satu soal demi satu'}</h1><div class="row">${btn('Mulai latihan',"go('pick')",'p')}${d?btn(`Ulang ${d} soal hari ini`,'start(due())'):''}</div>
  <div class="c g">${stat(S.xp,'XP')}${stat(streak(),'hari beruntun')}${stat(n,'jawaban')}${stat(pct(c,n)+'%','akurasi')}${stat(c,'benar')}${stat(n-c,'salah')}</div>
  <div class="c"><h3>7 hari terakhir</h3><div class="days">${days.map(d=>`<div>${d.n?pct(d.c,d.n)+'%':''}<b style="height:${(d.n-d.c)/mx*60}px"></b><i style="height:${d.c/mx*60}px"></i>${d.k.slice(8)}</div>`).join('')}</div><p class="m">Hijau benar, merah salah. Angka di atas batang adalah akurasi.</p></div>
- <div class="c"><h3>Penguasaan topik</h3>${topics.map(t=>{const l=Q.filter(q=>q.topik==t),p=pct(l.reduce((s,q)=>s+Math.min(st(q.id)?.box||0,4),0),l.length*4),w=l.reduce((s,q)=>s+(st(q.id)?.w||0),0);return`<p>${t}: ${p}% <span class="m">(${w} kesalahan)</span></p><div class="bar"><i style="width:${p}%"></i></div>`}).join('')}</div>
+ <div class="c"><h3>Penguasaan topik</h3>${topics.map(t=>{const l=Q.filter(q=>q.topik==t),p=pct(l.reduce((s,q)=>s+Math.min(st(q.id)?.box||0,4),0),l.length*4),w=l.reduce((s,q)=>s+(st(q.id)?.w||0),0);return`<p>${t}: ${p}% <span class="m">(${w} kesalahan)</span></p><div class="bar"><i style="width:${p}%"></i></div>`}).join('')||'<p class="m">Belum ada topik soal.</p>'}</div>
  <p class="m">${d} soal jatuh tempo.${up?' Jadwal berikutnya '+new Date(up).toLocaleString('id'):''}</p>${V.promo()}`},
-pick(){return`<h1>Pilih latihan</h1>${Q.length?['all',...topics].map(t=>`<div class="c"><h3>${t=='all'?'Campuran semua topik':t}</h3><p class="m">${t=='all'?Q.length:Q.filter(q=>q.topik==t).length} soal</p><div class="row">${btn('10 soal',`pick('${t}',10)`,'p')}${btn('Semua',`pick('${t}')`)}</div></div>`).join(''):'<p class="c">Belum ada soal yang dimasukkan.</p>'}`},
+pick(){if(!Q.length)return`<h1>Pilih latihan</h1><div class="c"><p class="m">Belum ada soal yang dimasukkan.</p></div>`;
+ const tabs=[...CATS,'Campuran'];
+ const tabBar=`<div class="tabs" role="tablist">${tabs.map(c=>{const cnt=c=='Campuran'?Q.length:Q.filter(q=>q.kategori==c).length;return btn(`${c} (${cnt})`,`setCat('${c}')`,activeCat==c?'on':'')}).join('')}</div>`;
+ if(activeCat=='Campuran'){
+  return`<h1>Pilih latihan</h1>${tabBar}<div class="c"><h3>Campuran Semua Materi</h3><p class="m">Gabungan acak dari seluruh kategori (${Q.length} soal tersedia)</p><div class="row">${btn('10 soal',"pick('all',10)",'p')}${btn(`Semua (${Q.length} soal)`,"pick('all')")}</div></div>`;
+ }
+ const list=Q.filter(q=>q.kategori==activeCat);
+ const subTopics=[...new Set(list.map(q=>q.topik))];
+ const body=list.length
+  ?`${subTopics.length>1?`<div class="c"><h3>Semua Topik ${activeCat}</h3><p class="m">${list.length} soal gabungan dalam materi ${activeCat}</p><div class="row">${btn('10 soal',`pickCat('${activeCat}',10)`,'p')}${btn(`Semua (${list.length} soal)`,`pickCat('${activeCat}')`)}</div></div>`:''}${subTopics.map(t=>{const cnt=list.filter(q=>q.topik==t).length;return`<div class="c"><h3>${t}</h3><p class="m">${cnt} soal</p><div class="row">${cnt>5?btn('10 soal',`pick('${t}',10)`,'p'):''}${btn(`Semua (${cnt} soal)`,`pick('${t}')`,cnt<=5?'p':'')}</div></div>`}).join('')}`
+  :`<div class="c"><h3>Materi ${activeCat}</h3><p class="m">Belum ada soal pada kategori ${activeCat}.</p></div>`;
+ return`<h1>Pilih latihan</h1>${tabBar}${body}`},
 sess(){const s=S.sess;if(!s)return V.pick();const N=s.ids.length;
  if(s.i>=N){const ids=s.ids,bad=ids.filter(id=>st(id)?.a.at(-1)?.ok===false),ts=[...new Set(ids.map(id=>by[id].topik))];const good=ts.filter(t=>ids.every(id=>by[id].topik!=t||!bad.includes(id)));
-  return`<h1>Sesi selesai</h1><div class="g">${stat(N,'dikerjakan')}${stat(s.ok,'benar')}${stat(s.no,'salah')}${stat(pct(s.ok,N)+'%','akurasi')}${stat('+'+s.xp,'XP')}${stat(wrongs().length,'di review')}</div><div class="c"><p><b>Lancar di sesi ini:</b> ${good.join(', ')||'belum ada'}</p><p><b>Perlu ditingkatkan:</b> ${ts.filter(t=>!good.includes(t)).join(', ')||'tidak ada'}</p></div><div class="row">${bad.length?btn('Ulang yang salah',`start(${esc(JSON.stringify(bad))}.map(i=>by[i]))`,'p'):''}${btn('Ke beranda',"S.sess=null;save();go('home')")}</div>`}
+  return`<h1>Sesi selesai</h1><div class="g">${stat(N,'dikerjakan')}${stat(s.ok,'benar')}${stat(s.no,'salah')}${stat(pct(s.ok,N)+'%','akurasi')}${stat('+'+s.xp,'XP')}${stat(wrongs().length,'di review')}</div><div class="c"><p><b>Lancar di sesi ini:</b> ${good.join(', ')||'belum ada'}</p><p><b>Perlu ditingkatkan:</b> ${ts.filter(t=>!good.includes(t)).join(', ')||'tidak ada'}</p></div><div class="row">${bad.length?btn('Ulang yang salah',`start(${esc(JSON.stringify(bad))}.map(i=>by[i]))`,'p'):''}${btn('Ke beranda',"S.sess=null;save();go('home')")}</div>${promoStrip()}`}
  const q=by[s.ids[s.i]],r=s.res,p=pct(s.i+(r&&r.ok!=null?1:0),N);
- return`<p>Soal ${s.i+1} dari ${N} (${p}%)</p><div class="bar"><i style="width:${p}%"></i></div><div class="c"><p class="m">${q.topik}</p>${q.bagian==6?`<h2 class="ex soal">${fx(q.soal)}</h2>`:`<h2>${esc(q.soal)}</h2>`}<p class="m">${q.bagian==6?'Pilih satu jawaban.':hint(q)}</p>
+ return`<p>Soal ${s.i+1} dari ${N} (${p}%)</p><div class="bar"><i style="width:${p}%"></i></div><div class="c"><p class="m">${q.kategori} · ${q.topik}</p>${q.bagian==6?`<h2 class="ex soal">${fx(q.soal)}</h2>`:`<h2>${esc(q.soal)}</h2>`}<p class="m">${q.bagian==6?'Pilih satu jawaban.':hint(q)}</p>
  ${q.bagian==6?`<div class="ops">${q.opsi.map((v,j)=>{const o='ABCDE'[j];return`<button class="${s.draft==o?'on':''}" aria-pressed="${s.draft==o}" ${r?'disabled':''} onclick="S.sess.draft='${o}';save();render()">${o}. ${fx(v)}</button>`}).join('')}</div>`:`<textarea rows="${q.bagian==1||kind(q)=='essay'?3:1}" aria-label="Jawabanmu" ${r?'disabled':''} oninput="S.sess.draft=this.value;save()">${esc(s.draft)}</textarea>`}
  ${r?'':`<div class="row">${btn('Periksa jawaban','check()','p')}${q.bagian==2&&q.nomor_urut_bagian>6?btn('Tidak ada',"S.sess.draft='tidak ada';render()"):''}</div>`}</div>
- ${r?`<div class="c pop ${r.ok==null?'':r.ok?'ok':'no'}" aria-live="polite"><h2>${r.ok==null?'Bandingkan dengan kunci':r.ok?'Benar! +10 XP':'Belum tepat'}</h2><p><b>Jawabanmu:</b> ${esc(r.ans)}</p>${keyHtml(q)}${exHtml(q)}<div class="row">${r.ok==null?btn('Jawabanku sudah sesuai','record(true)','p')+btn('Belum sesuai','record(false)'):btn('Lanjutkan','next()','p')}</div></div>`:''}`},
+ ${r?`<div class="c pop ${r.ok==null?'':r.ok?'ok':'no'}" aria-live="polite"><h2>${r.ok==null?'Bandingkan dengan kunci':r.ok?'Benar! +10 XP':'Belum tepat'}</h2><p><b>Jawabanmu:</b> ${esc(r.ans)}</p>${keyHtml(q)}${exHtml(q)}<div class="row">${r.ok==null?btn('Jawabanku sudah sesuai','record(true)','p')+btn('Belum sesuai','record(false)'):btn('Lanjutkan','next()','p')}</div></div>`:''}${promoStrip()}`},
 review(){const w=wrongs(),weak=w.filter(q=>st(q.id).box<4),fixed=w.filter(q=>st(q.id).a.at(-1).ok);
- return`<h1>Review kesalahan</h1><div class="g">${stat(w.length,'pernah salah')}${stat(fixed.length,'sudah diperbaiki')}${stat(weak.length,'masih lemah')}${stat(Object.values(S.h).filter(h=>h.box>=4).length,'dikuasai')}${stat(due().length,'jatuh tempo')}</div><div class="row">${btn('Ulang yang jatuh tempo','start(due())','p')}${btn('Ulang semua yang lemah','start(wrongs().filter(q=>st(q.id).box<4))')}</div>
- ${w.map(q=>{const h=st(q.id);return`<details class="c"><summary><b>${q.bagian==6?fx(q.soal):esc(q.soal)}</b><br><span class="m">${q.topik}. Salah ${h.w} kali dari ${h.n} percobaan. ${LV[h.box]}. Ulang ${new Date(h.next).toLocaleDateString('id')}</span></summary>${q.bagian==6?`<p>${q.opsi.map((v,j)=>'ABCDE'[j]+'. '+fx(v)).join('<br>')}</p>`:''}<p><b>Jawaban terakhir:</b> ${esc(h.a.at(-1).ans)}</p>${keyHtml(q)}${exHtml(q)}<h3>Riwayat</h3>${h.a.map(a=>`<p class="m">${new Date(a.t).toLocaleString('id')}: ${a.ok?'benar':'salah'}, “${esc(a.ans)}”, ${LV[a.box]}</p>`).join('')}${btn('Kerjakan lagi',`start([by['${q.id}']])`,'p')}</details>`}).join('')||'<p class="c">Belum ada soal yang salah.</p>'}`},
+ return`<h1>Review kesalahan</h1><div class="g">${stat(w.length,'pernah salah')}${stat(fixed.length,'sudah diperbaiki')}${stat(weak.length,'masih lemah')}${stat(Object.values(S.h).filter(h=>h.box>=4).length,'dikuasai')}${stat(due().length,'jatuh tempo')}}</div><div class="row">${btn('Ulang yang jatuh tempo','start(due())','p')}${btn('Ulang semua yang lemah','start(wrongs().filter(q=>st(q.id).box<4))')}</div>
+ ${w.map(q=>{const h=st(q.id);return`<details class="c"><summary><b>${q.bagian==6?fx(q.soal):esc(q.soal)}</b><br><span class="m">${q.kategori} · ${q.topik}. Salah ${h.w} kali dari ${h.n} percobaan. ${LV[h.box]}. Ulang ${new Date(h.next).toLocaleDateString('id')}</span></summary>${q.bagian==6?`<p>${q.opsi.map((v,j)=>'ABCDE'[j]+'. '+fx(v)).join('<br>')}</p>`:''}<p><b>Jawaban terakhir:</b> ${esc(h.a.at(-1).ans)}</p>${keyHtml(q)}${exHtml(q)}<h3>Riwayat</h3>${h.a.map(a=>`<p class="m">${new Date(a.t).toLocaleString('id')}: ${a.ok?'benar':'salah'}, “${esc(a.ans)}”, ${LV[a.box]}</p>`).join('')}${btn('Kerjakan lagi',`start([by['${q.id}']])`,'p')}</details>`}).join('')||'<p class="c">Belum ada soal yang salah.</p>'}`},
 ach(){const c=S.log.filter(l=>l.ok).length;const A=[['Sesi pertama selesai',S.done>0],['25 jawaban benar',c>=25],['Memperbaiki kesalahan',Object.values(S.h).some(h=>h.w&&h.a.at(-1).ok)],['Streak 3 hari',streak()>=3],...topics.map(t=>['Menguasai '+t,Q.filter(q=>q.topik==t).every(q=>st(q.id)?.box>=4)])];
  return`<h1>Pencapaian</h1>${A.map(([n,v])=>`<div class="c ${v?'ok':''}"><b>${n}</b><br><span class="m">${v?'Sudah diraih':'Belum diraih'}</span></div>`).join('')}`},
-promo(){const P=(cls,t,code,how,cta,url)=>`<div class="c promo ${cls}"><h2>${t}</h2><span class="code">${code}</span><p>${how}</p><div class="row">${btn('Salin kode',`copy('${code}',this)`)}<a class="cta" href="${url}" target="_blank" rel="noopener noreferrer">${cta}</a></div></div>`;
+promo(){const P=(cls,t,code,how,cta,url)=>`<div class="c promo ${cls}"><h2>${t}</h2><span class="code">${code}</span><p>${how}</p><div class="row">${btn('Salin kode',`copy('${code}',this)`)}}<a class="cta" href="${url}" target="_blank" rel="noopener noreferrer">${cta}</a></div></div>`;
  return P('','Langganan Zenius','GOZEN','Masukkan kode GOZEN saat proses langganan.','Langganan Sekarang','https://www.zenius.net/payment/package?plan=668e1d2f-dbff-430c-8b94-62cd6f057807')+P('u','Persiapan UTBK di Gradient','GOZEN10','Masukkan kode GOZEN10 saat pembelian atau langganan.','Buka Gradient','https://gradient.academy/langganan?promoCode=GOZEN10')},
 set(){return`<h1>Pengaturan</h1><div class="c"><p>Progres disimpan di browser ini saja, tidak pindah ke perangkat lain.</p><div class="row">${btn('Ganti terang atau gelap',"const e=document.documentElement;e.dataset.theme=e.dataset.theme=='dark'?'light':'dark'")}${btn('Hapus semua progres',"if(this.dataset.y){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{this.dataset.y=1;this.textContent='Tekan lagi untuk menghapus'}")}</div></div>`}};
 function copy(c,b){const fail=()=>b.textContent='Salin manual: '+c;try{navigator.clipboard.writeText(c).then(()=>b.textContent='Kode tersalin',fail)}catch(e){fail()}}
