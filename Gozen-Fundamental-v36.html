@@ -1,0 +1,220 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Gozen Fundamental</title>
+<meta name="claude:search" content="Latihan matematika interaktif tentang eksplorasi angka, kelipatan, faktor, KPK, FPB, bilangan bulat, dan pecahan. Satu soal per layar dengan pembahasan, XP, streak, review kesalahan, dan pengulangan berjarak.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f3f4ff;--card:#fff;--ink:#211c52;--mute:#62608a;--pri:#4b3fe4;--ok:#0b7a55;--no:#c22f3c;--sun:#ffc53d;--line:#dcdcf5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131128;--card:#1e1b3d;--ink:#efeeff;--mute:#aaa8d0;--pri:#8f86ff;--ok:#43d19e;--no:#ff7b85;--line:#35315f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131128;--card:#1e1b3d;--ink:#efeeff;--mute:#aaa8d0;--pri:#8f86ff;--ok:#43d19e;--no:#ff7b85;--line:#35315f;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}h1,h2,h3,.big{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.2}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:6px 0 12px;border-bottom:2px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+button{font:700 15px Nunito,system-ui,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+button.p{background:var(--pri);border-color:var(--pri);color:var(--card);box-shadow:0 4px 0 var(--line)}button.on{border-color:var(--pri);color:var(--pri);background:rgba(75,63,228,.08)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--sun)}
+.c{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.g .c{margin:0}.big{font-size:28px;display:block}
+.m{color:var(--mute);font-size:14px}.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+input,textarea{width:100%;font:18px Nunito,system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ok{border-color:var(--ok)}.no{border-color:var(--no)}.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.03)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.pic{background:#fff;border-radius:12px;padding:8px;overflow-x:auto}.pic img{display:block;width:100%;max-width:640px;margin:auto}.zoom .bahas img{width:860px;max-width:none}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:2px;font-size:.92em}.fr span:first-child{border-bottom:1.5px solid;padding:0 3px}.soal{font-size:19px}.ops{display:grid;gap:8px}.ops button{text-align:left;white-space:normal}.ex{white-space:pre-line;overflow-wrap:anywhere}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.days{display:flex;gap:6px;align-items:flex-end;height:110px}.days div{flex:1;text-align:center;font-size:12px}.days i{display:block;background:var(--ok)}.days b{display:block;background:var(--no)}
+.cta{font-weight:700;background:#fff;color:#211c52;border-radius:14px;padding:9px 14px;text-decoration:none;display:inline-block}.promo{border:0;color:#fff;background:linear-gradient(120deg,#4a1d96,#7b2ff7)}.promo.u{background:linear-gradient(120deg,#0b4f8a,#0a7c6e 60%,#9a4d00)}.promo.s{background:linear-gradient(120deg,#164e63,#0f766e 55%,#15803d)}.code{font:700 34px 'Baloo 2',monospace;background:#fff;color:#211c52;border-radius:12px;padding:0 16px;display:inline-block}
+.pbar{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.pmini{border-radius:16px;padding:14px;color:#fff;background:linear-gradient(120deg,#4a1d96,#7b2ff7)}.pmini.u{background:linear-gradient(120deg,#0b4f8a,#0a7c6e 60%,#9a4d00)}.pmini.s{background:linear-gradient(120deg,#164e63,#0f766e 55%,#15803d)}.pmini b{font-family:'Baloo 2',system-ui,sans-serif;font-size:17px;display:block}.pmini .tag{background:#fff;color:#211c52;font-weight:700;font-size:12px;padding:2px 8px;border-radius:8px;display:inline-block;margin:4px 0}.pmini .cta{font-size:13px;padding:6px 11px;border-radius:10px}.pmini button{font-size:13px;padding:6px 11px;border-radius:10px}
+.lvl{display:inline-block;font:700 12px Nunito,system-ui,sans-serif;padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:middle}.lvl.LOTS{background:#dcfce7;color:#166534}.lvl.MOTS{background:#fef9c3;color:#854d0e}.lvl.HOTS{background:#fee2e2;color:#991b1b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lvl.LOTS{background:#14532d;color:#bbf7d0}:root:not([data-theme=light]) .lvl.MOTS{background:#713f12;color:#fef08a}:root:not([data-theme=light]) .lvl.HOTS{background:#7f1d1d;color:#fecaca}}:root[data-theme=dark] .lvl.LOTS{background:#14532d;color:#bbf7d0}:root[data-theme=dark] .lvl.MOTS{background:#713f12;color:#fef08a}:root[data-theme=dark] .lvl.HOTS{background:#7f1d1d;color:#fecaca}
+</style></head><body><nav id="nav"></nav><main id="app"></main>
+<script>
+const Q=[{"id": "KB-01", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "LOTS", "soal": "Manakah di antara bilangan berikut yang merupakan bilangan prima sekaligus ganjil?", "opsi": ["2", "9", "17", "21"], "kunci_sumber": "C", "pembahasan": "2 adalah prima genap; 9 = 3×3 (komposit); 21 = 3×7 (komposit); 17 hanya memiliki faktor 1 dan 17 sehingga prima dan ganjil."}, {"id": "KB-02", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "LOTS", "soal": "Urutan bilangan bulat berikut dari yang terkecil ke terbesar adalah ...", "opsi": ["−11, −4, 0, 3, 8", "−4, −11, 0, 3, 8", "−11, 0, −4, 3, 8", "0, −4, −11, 3, 8"], "kunci_sumber": "A", "pembahasan": "Pada garis bilangan, semakin ke kiri nilainya semakin kecil: −11 < −4 < 0 < 3 < 8."}, {"id": "KB-03", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "LOTS", "soal": "Nilai mutlak dari |−14| + |5 − 12| adalah ...", "opsi": ["7", "19", "21", "−21"], "kunci_sumber": "C", "pembahasan": "|−14| = 14 dan |5 − 12| = |−7| = 7. Jadi 14 + 7 = 21."}, {"id": "KB-04", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "MOTS", "soal": "Diketahui p adalah bilangan bulat negatif terbesar dan q adalah bilangan cacah terkecil. Nilai dari 3p + 5q adalah ...", "opsi": ["−3", "−5", "2", "5"], "kunci_sumber": "A", "pembahasan": "Bilangan bulat negatif terbesar adalah p = −1. Bilangan cacah terkecil adalah q = 0. Maka 3(−1) + 5(0) = −3."}, {"id": "KB-05", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "MOTS", "soal": "Banyaknya bilangan asli kurang dari 50 yang habis dibagi 3 tetapi tidak habis dibagi 6 adalah ...", "opsi": ["7", "8", "9", "16"], "kunci_sumber": "B", "pembahasan": "Kelipatan 3 < 50 ada 16 bilangan (3, 6, 9, ..., 48). Kelipatan 6 < 50 ada 8 bilangan (6, 12, 18, ..., 48). Selisihnya = 16 − 8 = 8."}, {"id": "KB-06", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "MOTS", "soal": "Jika n adalah bilangan bulat genap, manakah pernyataan yang PASTI bernilai genap?", "opsi": ["n + 3", "n² + 2n + 1", "3n + 4", "n/2 + 1"], "kunci_sumber": "C", "pembahasan": "Karena n genap, 3n genap dan 4 genap, sehingga 3n + 4 pasti genap. (n+3 ganjil; n²+2n+1 ganjil; n/2+1 belum tentu bulat/genap)."}, {"id": "KB-07", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "MOTS", "soal": "Sisa pembagian dari (7 × 13 + 3) terhadap 6 adalah ...", "opsi": ["0", "2", "4", "5"], "kunci_sumber": "C", "pembahasan": "7 × 13 + 3 = 91 + 3 = 94. Karena 6 × 15 = 90, sisanya adalah 94 − 90 = 4."}, {"id": "KB-08", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "MOTS", "soal": "Bilangan komposit terkecil yang merupakan hasil kali dua bilangan prima berbeda adalah ...", "opsi": ["4", "6", "10", "15"], "kunci_sumber": "B", "pembahasan": "4 = 2×2 memakai prima yang sama. Dua bilangan prima berbeda terkecil adalah 2 dan 3, sehingga hasil kalinya 2 × 3 = 6."}, {"id": "KB-09", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "HOTS", "soal": "Diketahui a dan b adalah bilangan bulat positif dengan a + b = 100. Nilai maksimum dari a × b adalah ...", "opsi": ["2.400", "2.499", "2.500", "5.000"], "kunci_sumber": "C", "pembahasan": "Untuk jumlah tetap a + b = 100, hasil kali a × b maksimum saat a = b = 50, yaitu 50 × 50 = 2.500."}, {"id": "KB-10", "kategori": "Bilangan", "topik": "01 · Bilangan Bulat & Operasinya", "sub_kat": "01 · Bilangan Bulat & Operasinya", "paket": "Paket 1 · Konsep Bilangan", "bagian": 6, "level": "HOTS", "soal": "Banyaknya faktor positif dari 360 adalah ...", "opsi": ["12", "18", "24", "30"], "kunci_sumber": "C", "pembahasan": "Faktorisasi prima 360 = 2³ × 3² × 5¹. Banyak faktor positif = (3+1)(2+1)(1+1) = 4 × 3 × 2 = 24."}];
+/*LOGIC*/
+const CATS=['Bilangan','Aljabar','Geometri','Statistika'];
+const SUB_CATS={
+  Bilangan:["01 · Bilangan Bulat & Operasinya", "02 · Kelipatan, Faktor, FPB & KPK", "03 · Pecahan, Desimal & Persen", "04 · Perbandingan & Skala", "05 · Aritmetika Sosial", "06 · Eksponen & Bentuk Akar"],
+  Aljabar:["01 · Bentuk Aljabar, Operasi & Substitusi", "02 · Persamaan & Pertidaksamaan Linear Satu Variabel (PLSV & PtLSV)", "03 · Sistem Persamaan Linear Dua Variabel (SPLDV)", "04 · Relasi, Fungsi & Korespondensi Satu-satu", "05 · Grafik Fungsi Linear & Persamaan Garis Lurus", "06 · Pola Bilangan, Barisan & Deret", "07 · Latihan Aljabar Lengkap"]
+};
+const inSubCat=(q,sc)=>{
+  if(Array.isArray(q.sub_kat)) return q.sub_kat.includes(sc);
+  return q.sub_kat===sc || q.topik===sc || q.ref_group===sc;
+};
+function pickSubCat(c,sc,n){
+  const l=Q.filter(q=>q.kategori==c && inSubCat(q,sc));
+  const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;
+  start([...l].sort((a,b)=>rank(a)-rank(b)).slice(0,n||l.length));
+}
+
+const catOf=q=>q.kategori||(/aljabar|persamaan|pertidaksamaan|fungsi|spldv|barisan|deret/i.test(q.topik)?'Aljabar':/geometri|bangun|sudut|segitiga|lingkaran|luas|volume/i.test(q.topik)?'Geometri':/statistika|peluang|data|rata|median|modus/i.test(q.topik)?'Statistika':'Bilangan');
+Q.forEach(q=>q.kategori=catOf(q));
+const by=Object.fromEntries(Q.map(q=>[q.id,q]));
+const nums=s=>(s.match(/\d+/g)||[]).map(Number);
+const head=q=>nums(q.soal.split(/\.|\?| adalah/)[0]);
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a*b/gcd(a,b);
+const range=n=>Array.from({length:n},(_,i)=>i+1);
+const divs=n=>range(n).filter(d=>n%d==0);
+const inter=a=>a[0].filter(x=>a.every(s=>s.includes(x)));
+const prime=n=>n>1&&divs(n).length==2;
+const kind=q=>q.bagian==6?'pg':q.bagian==1?'open':q.bagian>=4&&q.nomor_urut_bagian>18?'essay':'exact';
+function expected(q){const b=q.bagian,i=q.nomor_urut_bagian;let h=head(q);
+ if(b==2){const[k,...n]=h,l=n.map(x=>range(k).map(m=>m*x));return i<7?l[0]:inter(l)}
+ if(b==3)return inter(h.map(divs));
+ if(b==4)return[h.reduce(lcm)];if(b==5)return[h.reduce(gcd)];}
+function parse(s){s=s.replace(/\s/g,'').replace(/[×x*·]/g,'*').replace(/[÷:\/]/g,'/').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\(-(\d+)\)/g,'~$1');
+ const sides=s.split('=');s=sides.find(x=>/[-+*\/^]/.test(x))||sides[0];
+ if(!/^~?\d+(\^\d)?([-+*\/]~?\d+(\^\d)?)*$/.test(s))return null;
+ const t=s.match(/~?\d+(\^\d)?|[-+*\/]/g),n=[],o=new Set();t.forEach((x,i)=>i%2?o.add(x):n.push(x));
+ if(o.size>1)return null;
+ const val=x=>{const[b,e]=x.replace('~','-').split('^');return Number(b)**Number(e||1)};
+ const v=n.map(val),op=[...o][0]||(n[0].includes('^')?'^':'');
+ const r=v.reduce((a,c)=>op=='+'?a+c:op=='-'?a-c:op=='*'?a*c:a/c);
+ return{op,v,r,raw:n,key:op+(op=='+'||op=='*'?[...n].sort():n).join()}}
+const T=[12,15,20,18,24,30,36,40,45,49,50,60,64,72,81,100,120,144,200,225,300];
+function gradeOpen(q,s){const i=q.nomor_urut_bagian,N=T[i-1];
+ const e=s.split(/[;,\n]+/).filter(x=>x.trim()).map(parse);if(!e.length||e.includes(null))return false;
+ if(!e.every(x=>x.r==N||(i==8&&x.op=='/'&&x.v[0]==40&&Number.isInteger(x.r))))return false;
+ const u=[...new Map(e.map(x=>[x.key,x])).values()],c=u.length;
+ const dist=x=>new Set(x.v).size==x.v.length, is=(x,o,k)=>x.op==o&&(!k||x.v.length==k);
+ const pr=x=>x.op=='*'&&x.raw.every(a=>prime(Number(a.split('^')[0])));
+ const has=(...f)=>f.every(g=>u.some(g));
+ switch(i){case 1:return u.some(x=>is(x,'+',2)&&dist(x));case 2:return u.some(x=>is(x,'*',2));case 3:return u.some(x=>is(x,'-',2));
+ case 4:return has(x=>x.op=='+',x=>x.op=='*',x=>x.op=='/');case 5:return has(x=>x.op=='+',x=>x.op=='*'&&!pr(x),pr);
+ case 6:return u.some(x=>is(x,'+',3)&&dist(x));case 7:return new Set(u.filter(x=>is(x,'*',2)).map(x=>Math.min(...x.v))).size==5;
+ case 8:return u.filter(x=>x.op=='/').length>=3;case 9:return u.some(x=>is(x,'+',3)&&x.v.every(a=>a%2));case 10:return u.some(pr);
+ case 11:return c>=3;case 12:return has(x=>x.op=='+'&&x.v.every(a=>a%2==0),x=>x.op=='+'&&x.v.every(a=>a%2));case 13:return c>=3;
+ case 14:return has(...['+','-','*','/'].map(o=>x=>x.op==o));case 15:return u.some(x=>x.op=='*'&&new Set(x.v).size==1);
+ case 16:return u.filter(x=>is(x,'+',2)&&x.v.every(prime)).length>=2;case 17:return u.some(x=>is(x,'*',3)&&dist(x));
+ case 18:return u.filter(x=>x.op=='^'||(is(x,'*',2)&&x.v[0]==x.v[1])).length>=2;case 19:return u.some(x=>is(x,'-',2)&&dist(x));
+ case 20:return c>=3;case 21:return u.some(x=>is(x,'+',4)&&dist(x))}}
+function grade(q,s){if(q.bagian==6)return s==q.kunci_sumber;if(q.bagian==1)return gradeOpen(q,s);const e=expected(q),none=/tidak ada/i.test(s);if(!e.length)return none;
+ const a=[...new Set(nums(s))];return !none&&a.length==e.length&&e.every(x=>a.includes(x))}
+const factor=n=>{const f={};for(let p=2;n>1;p++)while(n%p==0){f[p]=(f[p]||0)+1;n/=p}return f};
+const fs=f=>Object.entries(f).map(([p,e])=>e>1?p+'^'+e:p).join(' × ')||'1';
+function explain(q){const b=q.bagian,i=q.nomor_urut_bagian,h=head(q);
+ if(b==1)return`Cara mengecek: hitung setiap bentuk yang kamu tulis, lalu pastikan semua syarat di soal terpenuhi (banyak bilangan, jenis operasi, dan sifat bilangannya).\nContoh:\n${q.kunci_sumber}`;
+ if(b==2){const[k,...n]=h;const l=n.map(x=>range(k).map(m=>m*x));let t=`Kelipatan didapat dengan mengalikan bilangan dengan 1 sampai ${k}.\n`+n.map((x,j)=>`Kelipatan ${x}: ${l[j].join(', ')}`).join('\n');
+  if(i>6){const c=inter(l);t+=c.length?`\nBilangan yang muncul di semua daftar: ${c.join(', ')}.`:`\nTidak ada bilangan yang muncul di semua daftar. Kelipatan persekutuan pertama adalah ${n.reduce(lcm)}, di luar ${k} kelipatan pertama.`}return t}
+ if(b==3){return'Faktor adalah bilangan yang membagi habis. Cari pasangan perkaliannya.\n'+h.map(n=>`${n} = ${divs(n).filter(d=>d*d<=n).map(d=>d+'×'+n/d).join(' = ')}\nFaktor ${n}: ${divs(n).join(', ')}`).join('\n')+(h.length>1?`\nFaktor yang ada di semua daftar: ${expected(q).join(', ')}.`:'')}
+ const v=h.reduce(b==4?lcm:gcd),f=h.map(factor);
+ let t='Faktorisasi prima (pohon faktor):\n'+h.map((n,j)=>`${n} = ${fs(f[j])}`).join('\n')+'\n';
+ t+=b==4?`KPK memakai semua faktor prima dengan pangkat terbesar: ${fs(factor(v))} = ${v}.`:`FPB memakai faktor prima yang dimiliki semua bilangan dengan pangkat terkecil: ${fs(factor(v))} = ${v}.`;
+ if(i>18)t+=b==4?`\nMakna: ${v} adalah bilangan terkecil yang merupakan kelipatan dari ${h.join(' dan ')}. Contohnya, kejadian berkala dengan jarak itu bertemu lagi setiap ${v} satuan.`:`\nMakna: ${v} adalah banyak kelompok terbesar yang bisa dibuat agar ${h.join(', ')} masing-masing terbagi rata.`;
+ return t}
+/*END*/
+const KEY='bilangin-v2',day=t=>new Date(t).toLocaleDateString('sv'),DAY=864e5,GAP=[10/1440,1,3,7,14,30];
+let S={xp:0,h:{},log:[],sess:null,done:0};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const topics=[...new Set(Q.map(q=>q.topik))],LV=['Lemah','Mulai paham','Cukup','Baik','Dikuasai','Dikuasai'];
+const st=id=>S.h[id],wrongs=()=>Q.filter(q=>st(q.id)?.w).sort((a,b)=>st(b.id).w-st(a.id).w);
+const due=()=>Q.filter(q=>st(q.id)&&st(q.id).next<=Date.now()).sort((a,b)=>st(b.id).w-st(a.id).w);
+function streak(){const d=new Set(S.log.map(l=>day(l.t)));let t=Date.now(),n=0;if(!d.has(day(t)))t-=DAY;while(d.has(day(t))){n++;t-=DAY}return n}
+if(S.sess&&(!S.sess.ids||!S.sess.ids.length||!S.sess.ids.every(id=>by[id]))){S.sess=null;save()}
+let page='home',activeCat='Bilangan',activeEp='ALL',activeSub=null;
+const epOf=q=>{const g=q.ref_group||'';return g.includes(' · ')?g.split(' · ')[0]:(g||'Lainnya')};
+const epNum=e=>String(e||'').replace(/^FM-0?/i,'')||e;
+const refOf=()=>'';
+const grpTitle=g=>String(g||'').replace(/^FM-\d+\s*·\s*/i,'')||g;
+const go=p=>{page=p;render();scrollTo(0,0)};
+const setCat=c=>{activeCat=c;activeEp='ALL';activeSub=null;render()};
+const setSub=sc=>{activeSub=sc;render();scrollTo(0,0)};
+const paketOf=q=>q.paket||q.ref_group||'Paket 1 · Umum';
+function nextPaketMeta(meta){
+  if(!meta) return null;
+  const gList=Q.filter(q=>q.kategori==meta.cat && inSubCat(q,meta.sub));
+  const pakets=[...new Set(gList.map(paketOf))];
+  const idx=pakets.indexOf(meta.pk);
+  if(idx>=0 && idx+1<pakets.length){
+    return {cat:meta.cat, sub:meta.sub, pk:pakets[idx+1]};
+  }
+  return null;
+}
+function pickSubPaket(c,sc,pk){
+  const l=Q.filter(q=>q.kategori==c && inSubCat(q,sc) && paketOf(q)==pk);
+  const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;
+  start([...l].sort((a,b)=>rank(a)-rank(b)), {cat:c, sub:sc, pk:pk});
+}
+const setEp=e=>{activeEp=e;render()};
+function start(list,meta=null){if(!list.length)return;S.sess={ids:list.map(q=>q.id),i:0,res:null,draft:'',ok:0,no:0,xp:0,meta};save();go('sess')}
+function pick(t,n){const l=Q.filter(q=>t=='all'||q.topik==t);const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;start([...l].sort((a,b)=>rank(a)-rank(b)).slice(0,n||l.length))}
+function pickCat(c,n){const l=Q.filter(q=>c=='all'||q.kategori==c);const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;start([...l].sort((a,b)=>rank(a)-rank(b)).slice(0,n||l.length))}
+function pickEp(c,ep,n){const l=Q.filter(q=>q.kategori==c&&(ep=='ALL'||epOf(q)==ep));const rank=q=>!st(q.id)?1:st(q.id).next<=Date.now()?0:2;start([...l].sort((a,b)=>rank(a)-rank(b)).slice(0,n||l.length))}
+function pickGroup(c,g,n){const l=Q.filter(q=>q.kategori==c&&q.ref_group==g);start(l.slice(0,n||l.length))}
+function record(ok){const s=S.sess,q=by[s.ids[s.i]],h=S.h[q.id]||={n:0,c:0,w:0,box:0,a:[]};
+ h.n++;ok?h.c++:h.w++;h.box=ok?Math.min(h.box+1,5):Math.max(0,h.box-2);h.last=Date.now();h.next=h.last+GAP[ok?h.box:0]*DAY;
+ h.a.push({t:h.last,ans:s.res.ans,ok,box:h.box});S.log.push({t:h.last,id:q.id,ok});
+ const x=ok?10:0;S.xp+=x;s.xp+=x;ok?s.ok++:s.no++;s.res.ok=ok;if(s.skipped)s.skipped=s.skipped.filter(x=>x!==q.id);save();render()}
+function check(){const s=S.sess,q=by[s.ids[s.i]],a=s.draft.trim();if(!a||s.res)return;s.res={ans:a};
+ if(kind(q)=='essay'){save();render()}else record(grade(q,a))}
+function next(){const s=S.sess;s.i++;s.res=null;s.draft='';if(s.i>=s.ids.length)S.done++;save();render();scrollTo(0,0)}
+function skip(){const s=S.sess;if(!s||s.res)return;const id=s.ids.splice(s.i,1)[0];s.ids.push(id);if(!s.skipped)s.skipped=[];if(!s.skipped.includes(id))s.skipped.push(id);s.draft='';s.res=null;save();render();scrollTo(0,0)}
+function prev(){const s=S.sess;if(!s||s.i<=0)return;s.i--;const q=by[s.ids[s.i]],h=S.h[q.id];if(h&&h.a&&h.a.length){const a=h.a.at(-1);s.draft=a.ans==='Dilewati (bingung)'?'':a.ans;s.res={ans:a.ans,ok:a.ok}}else{s.draft='';s.res=null}save();render();scrollTo(0,0)}
+const fx=s=>esc(s).replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const keyHtml=q=>`<p><b>Kunci jawaban:</b> ${q.bagian==6?q.kunci_sumber+'. '+fx(q.opsi['ABCDE'.indexOf(q.kunci_sumber)]):esc(q.kunci_sumber)}</p>${q.catatan?`<p class="c no"><b>Koreksi:</b> ${esc(q.catatan)}</p>`:''}`;
+const exHtml=q=>q.bagian==6?`<h3>Pembahasan</h3><div class="ex">${fx(q.pembahasan)}</div>`:`<h3>Pembahasan</h3><div class="ex">${esc(explain(q))}</div>`;
+const hint=q=>q.bagian==1?'Tulis perhitungannya, pisahkan dengan titik koma. Contoh bentuk: 2+3; 1×5':kind(q)=='essay'?'Jelaskan dengan kata-katamu sendiri.':q.bagian==2&&q.nomor_urut_bagian>6?'Ketik hanya kelipatan yang sama, atau “tidak ada”.':q.bagian>=4?'Ketik satu angka.':'Ketik semua angka, pisahkan dengan koma.';
+const stat=(v,l)=>`<div class="c"><span class="big">${v}</span>${l}</div>`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const btn=(label,act,cls='')=>`<button class="${cls}" onclick="${act}">${label}</button>`;
+const promoStrip=()=>`<div class="pbar"><p class="m" style="margin:0 0 8px"><b>Partner Belajar & Persiapan Ujian</b></p><div class="pgrid"><div class="pmini"><b>Langganan Zenius</b><span class="tag">Kode: GOZEN</span><p class="m" style="color:#eee;margin:4px 0 8px">Akses video konsep & latihan soal.</p><div class="row" style="margin:0">${btn('Salin kode',"copy('GOZEN',this)")}<a class="cta" href="https://www.zenius.net/payment/package?plan=668e1d2f-dbff-430c-8b94-62cd6f057807" target="_blank" rel="noopener noreferrer">Buka Zenius</a></div></div><div class="pmini u"><b>Persiapan UTBK Gradient</b><span class="tag">Kode: GOZEN10</span><p class="m" style="color:#eee;margin:4px 0 8px">Tryout & materi UTBK-SNBT terarah.</p><div class="row" style="margin:0">${btn('Salin kode',"copy('GOZEN10',this)")}<a class="cta" href="https://gradient.academy/langganan?promoCode=GOZEN10" target="_blank" rel="noopener noreferrer">Buka Gradient</a></div></div><div class="pmini s"><b>sibelajar.id</b><span class="tag">Kode: GOZENSCL</span><p class="m" style="color:#eee;margin:4px 0 8px">Paket belajar 1 bulan siap checkout.</p><div class="row" style="margin:0">${btn('Salin kode',"copy('GOZENSCL',this)")}<a class="cta" href="https://sibelajar.id/checkout?months=1" target="_blank" rel="noopener noreferrer">Buka sibelajar.id</a></div></div></div></div>`;
+const V={
+home(){const n=S.log.length,c=S.log.filter(l=>l.ok).length,d=due().length,up=Object.values(S.h).map(h=>h.next).filter(t=>t>Date.now()).sort()[0];
+ const days=range(7).map(i=>{const k=day(Date.now()-(7-i)*DAY),l=S.log.filter(x=>day(x.t)==k);return{k,n:l.length,c:l.filter(x=>x.ok).length}}),mx=Math.max(1,...days.map(d=>d.n));
+ return`<h1>${n?'Lanjutkan latihanmu':'Gozen Fundamental'}</h1><div class="row">${btn('Mulai latihan',"go('pick')",'p')}${d?btn(`Ulang ${d} soal hari ini`,'start(due())'):''}</div>
+ <div class="c g">${stat(S.xp,'XP')}${stat(streak(),'hari beruntun')}${stat(n,'jawaban')}${stat(pct(c,n)+'%','akurasi')}${stat(c,'benar')}${stat(n-c,'salah')}</div>
+ <div class="c"><h3>7 hari terakhir</h3><div class="days">${days.map(d=>`<div>${d.n?pct(d.c,d.n)+'%':''}<b style="height:${(d.n-d.c)/mx*60}px"></b><i style="height:${d.c/mx*60}px"></i>${d.k.slice(8)}</div>`).join('')}</div><p class="m">Hijau benar, merah salah. Angka di atas batang adalah akurasi.</p></div>
+ <div class="c"><h3>Penguasaan topik</h3>${topics.map(t=>{const l=Q.filter(q=>q.topik==t),p=pct(l.reduce((s,q)=>s+Math.min(st(q.id)?.box||0,4),0),l.length*4),w=l.reduce((s,q)=>s+(st(q.id)?.w||0),0);return`<p>${t}: ${p}% <span class="m">(${w} kesalahan)</span></p><div class="bar"><i style="width:${p}%"></i></div>`}).join('')||'<p class="m">Belum ada topik soal.</p>'}</div>
+ <p class="m">${d} soal jatuh tempo.${up?' Jadwal berikutnya '+new Date(up).toLocaleString('id'):''}</p>${V.promo()}`},
+pick(){const tabs=[...CATS,'Campuran'];
+ const tabBar=`<div class="tabs" role="tablist">${tabs.map(c=>{const cnt=c=='Campuran'?Q.length:Q.filter(q=>q.kategori==c).length;return btn(`${c} (${cnt})`,`setCat('${c}')`,activeCat==c?'on':'')}).join('')}</div>`;
+ if(activeCat=='Campuran'){
+  return`<h1>Pilih latihan</h1>${tabBar}<div class="c"><h3>Campuran Semua Materi</h3><p class="m">${Q.length?`Wajib kerjakan seluruh ${Q.length} soal gabungan`:'Belum ada soal yang dimasukkan.'}</p>${Q.length?`<div class="row">${btn('Kerjakan paket','pickCat(\'all\')','p')}</div>`:''}</div>`;
+ }
+ const list=Q.filter(q=>q.kategori==activeCat);
+ const fixedSubs=SUB_CATS[activeCat]||[];
+ if(fixedSubs.length){
+  if(activeSub && fixedSubs.includes(activeSub)){
+   const gList=list.filter(q=>inSubCat(q,activeSub));
+   const pakets=[...new Set(gList.map(paketOf))];
+   const pCards=pakets.length
+    ? pakets.map(pk=>{
+        const pList=gList.filter(q=>paketOf(q)==pk);
+        const lvCnt=['LOTS','MOTS','HOTS'].map(l=>[l,pList.filter(q=>q.level==l).length]).filter(([,n])=>n).map(([l,n])=>`<span class="lvl ${l}" style="margin:0 4px 0 0">${l}: ${n}</span>`).join('');
+        const doneCnt=pList.filter(q=>st(q.id)&&st(q.id).n>0).length;
+        return`<div class="c"><h3>${esc(pk)}</h3><p class="m">${pList.length} soal (dikerjakan semua) · Progres ${doneCnt}/${pList.length}${lvCnt?' · '+lvCnt:''}</p><div class="row">${btn('Kerjakan paket',`pickSubPaket('${activeCat}','${esc(activeSub)}','${esc(pk)}')`,'p')}</div></div>`;
+      }).join('')
+    : `<div class="c" style="border-style:dashed;opacity:.85"><p class="m">Belum ada paket latihan soal di sub-kategori ini.</p></div>`;
+   return`<h1>Pilih latihan</h1>${tabBar}<div class="row" style="margin:0 0 8px;align-items:center">${btn('← Semua sub-kategori',"setSub(null)")}</div><h2>${esc(activeSub)}</h2><p class="m">${pakets.length?`${pakets.length} paket · ${gList.length} total soal`:'0 paket'}</p>${pCards}`;
+  }
+  const cards=fixedSubs.map(sc=>{
+   const gList=list.filter(q=>inSubCat(q,sc));
+   const pakets=[...new Set(gList.map(paketOf))];
+   const lvCnt=['LOTS','MOTS','HOTS'].map(l=>[l,gList.filter(q=>q.level==l).length]).filter(([,n])=>n).map(([l,n])=>`<span class="lvl ${l}" style="margin:0 4px 0 0">${l}: ${n}</span>`).join('');
+   return`<div class="c" style="${gList.length?'':'border-style:dashed;opacity:.85'}"><h3>${esc(sc)}</h3><p class="m">${gList.length?`${pakets.length} paket · ${gList.length} soal${lvCnt?' · '+lvCnt:''}`:'Belum ada paket soal'}</p><div class="row">${gList.length?btn('Lihat paket latsol',`setSub('${esc(sc)}')`,'p'):`<button disabled>Belum ada soal</button>`}</div></div>`;
+  }).join('');
+  return`<h1>Pilih latihan</h1>${tabBar}${cards}`;
+ }
+ const subTopics=[...new Set(list.map(q=>q.topik))];
+ const body=list.length
+  ?subTopics.map(t=>{const cnt=list.filter(q=>q.topik==t).length;return`<div class="c"><h3>${esc(t)}</h3><p class="m">${cnt} soal (wajib selesai semua)</p><div class="row">${btn('Kerjakan paket',`pick('${esc(t)}')`,'p')}</div></div>`}).join('')
+  :`<div class="c"><h3>Materi ${activeCat}</h3><p class="m">Belum ada soal pada kategori ${activeCat}.</p></div>`;
+ return`<h1>Pilih latihan</h1>${tabBar}${body}`},
+sess(){const s=S.sess;if(!s)return V.pick();const N=s.ids.length;
+ const backBtn=btn('Ganti paket',"S.sess=null;save();go('pick')");
+ if(s.i>=N){const ids=s.ids,bad=ids.filter(id=>st(id)?.a.at(-1)?.ok===false),ts=[...new Set(ids.map(id=>by[id].topik))];const good=ts.filter(t=>ids.every(id=>by[id].topik!=t||!bad.includes(id)));const np=nextPaketMeta(s.meta);
+  const nextBtn=np?btn(`Lanjut: ${esc(np.pk)} →`,`pickSubPaket('${esc(np.cat)}','${esc(np.sub)}','${esc(np.pk)}')`,'p'):'';
+  return`<h1>Paket selesai!${s.meta?' · '+esc(s.meta.pk):''}</h1><div class="g">${stat(N,'dikerjakan')}${stat(s.ok,'benar')}${stat(s.no,'salah')}${stat(pct(s.ok,N)+'%','akurasi')}${stat('+'+s.xp,'XP')}${stat(wrongs().length,'di review')}</div><div class="c"><p><b>Lancar di sesi ini:</b> ${good.join(', ')||'belum ada'}</p><p><b>Perlu ditingkatkan:</b> ${ts.filter(t=>!good.includes(t)).join(', ')||'tidak ada'}</p></div><div class="row">${nextBtn}${bad.length?btn('Ulang yang salah',`start(${esc(JSON.stringify(bad))}.map(i=>by[i]))`,np?'':'p'):''}${backBtn}${btn('Ke beranda',"S.sess=null;save();go('home')")}</div>${promoStrip()}`}
+ const q=by[s.ids[s.i]];if(!q){S.sess=null;save();return V.pick()}const r=s.res,p=pct(s.i+(r&&r.ok!=null?1:0),N);
+ return`<div class="row" style="margin:0 0 8px;justify-content:space-between;align-items:center"><p style="margin:0">Soal ${s.i+1} dari ${N} (${p}%)</p>${backBtn}</div><div class="bar"><i style="width:${p}%"></i></div><div class="c"><p class="m">${q.kategori} · ${q.topik}${q.level?`<span class="lvl ${q.level}">${q.level}</span>`:''}${(s.skipped&&s.skipped.includes(q.id))?' · <b>Pernah dilewati</b>':''}</p>${q.svg?`<div class="pic" style="margin:10px 0;text-align:center">${q.svg}</div>`:''}${q.bagian==6?`<h2 class="ex soal">${fx(q.soal)}</h2>`:`<h2>${esc(q.soal)}</h2>`}<p class="m">${q.bagian==6?'Pilih satu jawaban.':hint(q)}</p>
+ ${q.bagian==6?`<div class="ops">${q.opsi.map((v,j)=>{const o='ABCDE'[j];return`<button class="${s.draft==o?'on':''}" aria-pressed="${s.draft==o}" ${r?'disabled':''} onclick="S.sess.draft='${o}';save();render()">${o}. ${fx(v)}</button>`}).join('')}</div>`:`<textarea rows="${q.bagian==1||kind(q)=='essay'?3:1}" aria-label="Jawabanmu" ${r?'disabled':''} oninput="S.sess.draft=this.value;save()">${esc(s.draft)}</textarea>`}
+ ${r?'':`<div class="row">${s.i>0?btn('← Sebelumnya','prev()'):''}${btn('Periksa jawaban','check()','p')}${btn('Lewati soal','skip()')}${q.bagian==2&&q.nomor_urut_bagian>6?btn('Tidak ada',"S.sess.draft='tidak ada';render()"):''}</div>`}</div>
+ ${r?`<div class="c pop ${r.ok==null?'':r.ok?'ok':'no'}" aria-live="polite"><h2>${r.ok==null?'Bandingkan dengan kunci':r.ok?'Benar! +10 XP':'Belum tepat'}</h2><p><b>Jawabanmu:</b> ${esc(r.ans)}</p>${keyHtml(q)}${exHtml(q)}<div class="row">${s.i>0?btn('← Sebelumnya','prev()'):''}${r.ok==null?btn('Jawabanku sudah sesuai','record(true)','p')+btn('Belum sesuai','record(false)'):btn('Lanjutkan','next()','p')}</div></div>`:''}${promoStrip()}`},
+review(){const w=wrongs(),weak=w.filter(q=>st(q.id).box<4),fixed=w.filter(q=>st(q.id).a.at(-1).ok);
+ return`<h1>Review kesalahan</h1><div class="g">${stat(w.length,'pernah salah')}${stat(fixed.length,'sudah diperbaiki')}${stat(weak.length,'masih lemah')}${stat(Object.values(S.h).filter(h=>h.box>=4).length,'dikuasai')}${stat(due().length,'jatuh tempo')}</div><div class="row">${btn('Ulang yang jatuh tempo','start(due())','p')}${btn('Ulang semua yang lemah','start(wrongs().filter(q=>st(q.id).box<4))')}</div>
+ ${w.map(q=>{const h=st(q.id);return`<details class="c"><summary><b>${q.bagian==6?fx(q.soal):esc(q.soal)}</b><br><span class="m">${q.kategori} · ${q.topik}${q.level?`<span class="lvl ${q.level}">${q.level}</span>`:''}. Salah ${h.w} kali dari ${h.n} percobaan. ${LV[h.box]}. Ulang ${new Date(h.next).toLocaleDateString('id')}</span></summary>${q.svg?`<div class="pic" style="margin:8px 0;text-align:center">${q.svg}</div>`:''}${q.bagian==6?`<p>${q.opsi.map((v,j)=>'ABCDE'[j]+'. '+fx(v)).join('<br>')}</p>`:''}<p><b>Jawaban terakhir:</b> ${esc(h.a.at(-1).ans)}</p>${keyHtml(q)}${exHtml(q)}<h3>Riwayat</h3>${h.a.map(a=>`<p class="m">${new Date(a.t).toLocaleString('id')}: ${a.ok?'benar':'salah'}, “${esc(a.ans)}”, ${LV[a.box]}</p>`).join('')}<div class="row">${btn('Kerjakan lagi',`start([by['${q.id}']])`,'p')}</div></details>`}).join('')||'<p class="c">Belum ada soal yang salah.</p>'}`},
+ach(){const c=S.log.filter(l=>l.ok).length;const A=[['Sesi pertama selesai',S.done>0],['25 jawaban benar',c>=25],['Memperbaiki kesalahan',Object.values(S.h).some(h=>h.w&&h.a.at(-1).ok)],['Streak 3 hari',streak()>=3],...topics.map(t=>['Menguasai '+t,Q.filter(q=>q.topik==t).every(q=>st(q.id)?.box>=4)])];
+ return`<h1>Pencapaian</h1>${A.map(([n,v])=>`<div class="c ${v?'ok':''}"><b>${n}</b><br><span class="m">${v?'Sudah diraih':'Belum diraih'}</span></div>`).join('')}`},
+promo(){const P=(cls,t,code,how,cta,url)=>`<div class="c promo ${cls}"><h2>${t}</h2><span class="code">${code}</span><p>${how}</p><div class="row">${btn('Salin kode',`copy('${code}',this)`)}<a class="cta" href="${url}" target="_blank" rel="noopener noreferrer">${cta}</a></div></div>`;
+ return P('','Langganan Zenius','GOZEN','Masukkan kode GOZEN saat proses langganan.','Langganan Sekarang','https://www.zenius.net/payment/package?plan=668e1d2f-dbff-430c-8b94-62cd6f057807')+P('u','Persiapan UTBK di Gradient','GOZEN10','Masukkan kode GOZEN10 saat pembelian atau langganan.','Buka Gradient','https://gradient.academy/langganan?promoCode=GOZEN10')+P('s','sibelajar.id','GOZENSCL','Masukkan kode GOZENSCL saat checkout paket 1 bulan.','Checkout sibelajar.id','https://sibelajar.id/checkout?months=1')},
+set(){return`<h1>Pengaturan</h1><div class="c"><p>Progres disimpan di browser ini saja, tidak pindah ke perangkat lain.</p><div class="row">${btn('Ganti terang atau gelap',"const e=document.documentElement;e.dataset.theme=e.dataset.theme=='dark'?'light':'dark'")}${btn('Hapus semua progres',"if(this.dataset.y){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{this.dataset.y=1;this.textContent='Tekan lagi untuk menghapus'}")}</div></div>`}};
+function copy(c,b){const fail=()=>b.textContent='Salin manual: '+c;try{navigator.clipboard.writeText(c).then(()=>b.textContent='Kode tersalin',fail)}catch(e){fail()}}
+function render(){nav.innerHTML=[['home','Gozen Fundamental'],['pick','Latihan'],['review','Review'],['ach','Pencapaian'],['promo','Promo'],['set','Pengaturan']].map(([k,l])=>btn(l,`go('${k}')`,page==k?'on':'')).join('');
+ app.innerHTML=(page=='promo'?'<h1>Promo</h1>':'')+V[page]()}
+render();
+</script></body></html>
